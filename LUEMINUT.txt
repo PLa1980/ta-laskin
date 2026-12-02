@@ -1,0 +1,16 @@
+TA-laskin (offline-verkkosovellus) – asennus iPhoneen
+
+Sovellus ei käytä verkkoa laskennassa. Verkkoyhteys tarvitaan vain kerran asennuksessa.
+
+1. Luo ilmainen GitHub-tili ja uusi julkinen repositorio, esim. "ta-laskin".
+2. Lataa tämän kansion kaikki tiedostot repositorioon (Add file -> Upload files):
+   index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png
+3. Settings -> Pages -> Source: "Deploy from a branch", haara main, kansio / (root) -> Save.
+4. Odota minuutti. Osoite on muotoa https://<tunnus>.github.io/ta-laskin/
+5. Avaa osoite iPhonen Safarissa -> Jaa-painike -> "Lisää Koti-valikkoon".
+6. Avaa sovellus kerran Koti-valikosta verkon ollessa päällä (tiedostot tallentuvat välimuistiin).
+7. Testaa: laita lentotila päälle ja avaa sovellus Koti-valikosta. Sen pitää toimia.
+
+Tiedot (profiilit, paikkapisteet, TA-kortti) tallentuvat vain tähän puhelimeen.
+Ota varmuuskopio Profiili-sivulta (Varmuuskopio -> Kopioi tiedot).
+Huom: julkinen GitHub-sivu sisältää vain ohjelman, ei sinun tietojasi.
