@@ -21,7 +21,8 @@
 :root{--bg:#14190f;--card:#1f2719;--line:#33402a;--ink:#e8eedd;--mut:#9aa88c;--acc:#c8d96a;--hot:#e0533a;--inp:#0f130c;color-scheme:dark}
 body.night{--bg:#000;--card:#0b0000;--line:#3a0606;--ink:#ff3b2f;--mut:#a3241c;--acc:#ff3b2f;--hot:#ff3b2f;--inp:#000}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-touch-callout:none}
+button,.hold,#lock{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow-x:clip;-webkit-user-select:none;user-select:none}
 input,select,textarea{-webkit-user-select:text;user-select:text}
@@ -172,9 +173,9 @@ body.mapon main{padding:0;max-width:none}
     </div>
     <div id="tjPp" hidden>
       <div class="grid">
-        <label>PP A (nro)<input id="ppA" inputmode="numeric"></label>
+        <label>PP A (tunnus)<input id="ppA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
         <label>Suunta A<input id="brgA" inputmode="decimal" placeholder="1000"></label>
-        <label>PP B (nro)<input id="ppB" inputmode="numeric"></label>
+        <label>PP B (tunnus)<input id="ppB" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
         <label>Suunta B<input id="brgB" inputmode="decimal" placeholder="5581"></label>
       </div>
       <p class="note">PP-suunnat ovat karttasuuntia (astemitalla kartalta), joten korjauksia ei käytetä.</p>
@@ -186,12 +187,20 @@ body.mapon main{padding:0;max-width:none}
 <!-- PP -->
 <section id="s-pp">
   <div class="card">
-    <div class="grid3">
-      <label>Viite<select id="ref"><option value="K">K – kartta</option><option value="N">N – kompassi + neulap.</option><option value="E">E – kompassi + eranto</option><option value="T">T – todellinen</option></select></label>
-      <label>Korj.<input id="corr" data-neg inputmode="decimal" value="0"></label>
+    <div class="grid">
+      <label>Viite (TA-suunta)<select id="ref"><option value="KOK">Kok – kompassi, kokonaiskorjaus</option><option value="NEK">Nek – kompassi, neulaluvun korj. (Nak lasketaan)</option><option value="K">K – kartalta mitattu</option><option value="T">T – napapohjoinen</option></select></label>
       <label>Oma korj.<input id="ucorr" data-neg inputmode="decimal" value="0"></label>
     </div>
-    <p class="note">Koskee vain TA-laskentaa. Korj. = neulapoikkeama tai eranto (itään +). Oma korj. = käsisuuntakehän henkilökohtainen virhe, käytetään viitteillä N ja E.</p>
+    <div class="note" style="margin:10px 0 6px">Kartan reunatiedot (piirua)</div>
+    <div class="grid">
+      <label>Kok 35<input id="kok35" data-neg inputmode="decimal"></label>
+      <label>Kok 34<input id="kok34" data-neg inputmode="decimal"></label>
+      <label>Nek<input id="nek" data-neg inputmode="decimal"></label>
+      <label>Kartan vuosi<input id="kyear" inputmode="numeric"></label>
+      <label>Vuotuinen muutos<input id="kann" data-neg inputmode="decimal"></label>
+    </div>
+    <p class="note" id="kokInfo"></p>
+    <p class="note">Koskee vain TA-laskentaa (kompassilla mitattu suunta → karttasuunta = kompassisuunta + Kok). Arvot päivitetään vuotuisella muutoksella tähän vuoteen. Kok 35 tai Kok 34 valitaan oman sijainnin MGRS-vyöhykkeen mukaan. Oma korj. = käsisuuntakehän henkilökohtainen virhe valitussa yksikössä, käytetään viitteillä Kok ja Nek. PP-suunnat ovat karttasuuntia, eikä niihin lisätä korjauksia.</p>
   </div>
   <div class="msg" id="msgPp"></div>
   <div class="card" id="ppList"></div>
@@ -251,13 +260,13 @@ body.mapon main{padding:0;max-width:none}
   <div class="msg" id="msgP"></div>
   <div class="card"><div class="grid" id="pf"></div></div>
   <details class="card"><summary>Varmuuskopio</summary>
-    <p class="note">Kopioi teksti talteen tai liitä aiemmin tallennettu teksti ja paina Palauta.</p>
+    <p class="note">Kopioi teksti talteen tai liitä aiemmin tallennettu teksti ja paina Palauta. MML API-avain ei tule varmuuskopioon, vaan nykyinen avain säilyy palautuksessa.</p>
     <textarea id="bk" class="mono" spellcheck="false"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn" id="bExp">Kopioi tiedot</button><button class="btn" id="bImp">Palauta</button></div>
   </details>
   <div class="card">
     <button class="btn warn hold" id="bReset"><i></i><span>Pidä 10 s: tehdasnollaus</span></button>
-    <p class="note">Poistaa profiilit, paikkapisteet, TA-kortin ja sijainnit tästä laitteesta.</p>
+    <p class="note">Poistaa profiilit, paikkapisteet, TA-kortin, sijainnit, API-avaimen ja tallennetut kartat tästä laitteesta.</p>
   </div>
   <p class="note" id="ver"></p>
 </section>
@@ -266,9 +275,9 @@ body.mapon main{padding:0;max-width:none}
 <nav id="nav">
   <button data-s="ta" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>Asema</button>
   <button data-s="kortti"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Kortti</button>
+  <button data-s="kolmio"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M7 13h10"/></svg>Kolmio</button>
   <button data-s="tj"><svg viewBox="0 0 24 24"><path d="M12 3l3 7-3 11-3-11z"/><circle cx="12" cy="10" r="1.5"/></svg>TJ</button>
   <button data-s="pp"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>PP</button>
-  <button data-s="kolmio"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M7 13h10"/></svg>Kolmio</button>
   <button data-s="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kartta</button>
   <button data-s="prof"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg>Profiili</button>
 </nav>
@@ -306,7 +315,7 @@ function integrate(p,atm,bore,los,wind,ranges,sh){
   const out=[];let idx=0,target=ranges[0];
   const acc=(ux,uy,uz)=>{const rx=ux-wx,rz=uz-wz,vr=sqrt(rx*rx+uy*uy+rz*rz),k=kd*cdOf(tbl,vr*isos)*vr;return [-k*rx,-k*uy-G,-k*rz]};
   let s=x*cl+y*sl;const dt=DT,h=dt/2;
-  while(idx<ranges.length&&t<10){
+  while(idx<ranges.length&&t<15){
     const px=x,py=y,pz=z,pvx=vx,pvy=vy,pvz=vz,pt=t,ps=s;
     const a1=acc(vx,vy,vz),b2=[vx+a1[0]*h,vy+a1[1]*h,vz+a1[2]*h],a2=acc(...b2),
           b3=[vx+a2[0]*h,vy+a2[1]*h,vz+a2[2]*h],a3=acc(...b3),b4=[vx+a3[0]*dt,vy+a3[1]*dt,vz+a3[2]*dt],a4=acc(...b4),d6=dt/6;
@@ -347,7 +356,7 @@ function validate(p){
   if(p.drag_model!=="G1"&&p.drag_model!=="G7")return "Mallin oltava G1 tai G7";
   if(!(p.bc>0.05&&p.bc<=1.5))return "BC epäkelpo";
   if(!(p.muzzle_velocity>=100&&p.muzzle_velocity<=1500))return "Lähtönopeus epäkelpo";
-  if(!(p.zero_range_m>=10))return "Nollausmatka epäkelpo";
+  if(!(p.zero_range_m>=10))return "Kohdistusmatka epäkelpo";
   if(!(p.bullet_weight_g>0))return "Luodin paino puuttuu";
   if(!(p.click_value>0))return "Naksun arvo puuttuu";
   return null}
@@ -392,7 +401,7 @@ function parseMgrs(str){if(!str)throw "MGRS puuttuu";const s=str.toUpperCase().r
   const ri=ROWS.indexOf(r);if(ri<0)throw "100 km -rivi virheellinen";
   const E=(ci+1)*1e5+ee;let N=((ri-(zone%2===0?5:0))%20+20)%20*1e5+nn;
   const blat=-80+bi*8,south=blat<0,Nmin=llToUtm(blat,(zone-1)*6-180+3,zone).N;
-  while(N<Nmin-1e5)N+=2e6;return {E,N,zone,south,band}}
+  while(N<Nmin-1e5)N+=2e6;return {E,N,zone,south,band,prec:h?10**(5-h):1e5}}
 const UNITS={piiru:6000,mil:6400,aste:360};
 function gridBearing(b,unit,ref,corr,gamma){const tr=2*PI/UNITS[unit],bb=b*tr,c=(corr||0)*tr;
   if(ref==="K")return [bb,tr];if(ref==="N")return [bb+c,tr];if(ref==="E")return [bb+c-gamma,tr];if(ref==="T")return [bb-gamma,tr];
@@ -406,7 +415,7 @@ function project(start,bearing,unit,ref,corr,dist){const st=parseMgrs(start);
   return {mgrs:mg,mgrs_natural:nat!==st.zone?llToMgrs(lat2,lon2):null,grid_bearing:((grid%(2*PI))+2*PI)%(2*PI)/tr,gamma:gamma/tr}}
 function pointUtm(mg,zone){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south),u=llToUtm(lat,lon,zone||p.zone);
   if(u.south)u.N-=1e7;return u}
-function intersect(mA,bA,mB,bB,unit){let PA,PB;
+function intersect(mA,bA,mB,bB,unit){let PA,PB;if(String(mA).replace(/\s/g,"").toUpperCase()===String(mB).replace(/\s/g,"").toUpperCase())throw "PP A ja PP B ovat sama piste";
   try{PA=pointUtm(mA)}catch(x){throw "PP A: "+x}try{PB=pointUtm(mB,PA.zone)}catch(x){throw "PP B: "+x}
   if(bA==null||bB==null)throw "Suunta puuttuu";
   const [ta]=gridBearing(bA,unit,"K",0,PA.gamma),[tb]=gridBearing(bB,unit,"K",0,PB.gamma);
@@ -426,14 +435,15 @@ function tmToMgrs(E,N){const [lat,lon]=utmToLl(E,N,35,false);return llToMgrs(lat
 function tmBearingToZone(E,N,b,zone){if(zone===35)return b;const [lat,lon]=utmToLl(E,N,35,false);return b+llToUtm(lat,lon,35).gamma-llToUtm(lat,lon,zone).gamma}
 // meridiaanikonvergenssi MGRS-pisteessä sen omassa vyöhykkeessä, rad
 function convergence(mg){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south);return llToUtm(lat,lon,p.zone).gamma}
-return {solve,validate,defaultProfile,parseMgrs,project,intersect,llToMgrs,bearingValue,UNITS,mgrsToTm,tmToMgrs,tmBearingToZone,convergence};
+const precOf=mg=>{try{return parseMgrs(mg).prec}catch(e){return 1}};
+return {precOf,solve,validate,defaultProfile,parseMgrs,project,intersect,llToMgrs,bearingValue,UNITS,mgrsToTm,tmToMgrs,tmBearingToZone,convergence};
 })();
 if(typeof module!=="undefined")module.exports=Core;
 
 </script>
 <script>
 {
-const VERSION="web 1.2";
+const VERSION="web 1.6";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
@@ -441,9 +451,9 @@ const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
 // ---------- tila ----------
 const KEY="ta-laskin-v1";let st,storeOk=true;
 function fresh(){return {profiles:[Core.defaultProfile()],cur:0,shot:{amet:"300",ws:"0",wd:"3",ang:"0",tc:"15",ph:"1013",rh:"50"},
-  card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"K",corr:"0",ucorr:"0"},
-  points:Array.from({length:12},()=>({num:"",mgrs:""})),night:false,tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"}}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
+  card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"KOK",corr:"0",ucorr:"0",kok35:"153",kok34:"66",nek:"99",kyear:"2006",kann:"1.8"},
+  points:Array.from({length:20},()=>({num:"",mgrs:""})),night:false,tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();if(s.pos){const r=s.pos.ref;if(r==='N')s.pos.ref='KOK';else if(r==='E')s.pos.ref='NEK';else if(r==='K'&&(s.pos.corr||'0')==='0'&&!s.pos.kok35)s.pos.ref='KOK'}if(Array.isArray(s.points))while(s.points.length<20)s.points.push({num:"",mgrs:""});return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false}}
 st=load();
 // ---------- navigointi ----------
@@ -456,8 +466,8 @@ $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sh
 function sub(){$("sub").textContent=(st.profiles[st.cur]||{}).name||""}
 // ---------- profiilit ----------
 const PF=[["name","Nimi","text"],["drag_model","Malli","sel",["G7","G1"]],["bc","BC"],["bullet_weight_g","Paino (g)"],["muzzle_velocity","V0 (m/s)"],
- ["sight_height_mm","Tähtäinkork. (mm)"],["zero_range_m","Nollaus (m)"],["click_unit","Naksuyksikkö","sel",["mrad","moa"]],["click_value","Naksu"],
- ["caliber_mm","Kaliiperi (mm)"],["bullet_length_mm","Luodin pituus (mm)"],["twist_mm","Rihlannousu (mm)"],["zero_temp_c","Nollauslämpö (°C)"],["zero_pressure_hpa","Nollauspaine (hPa)"]];
+ ["sight_height_mm","Tähtäinkork. (mm)"],["zero_range_m","Kohdistus (m)"],["click_unit","Naksuyksikkö","sel",["mrad","moa"]],["click_value","Naksu"],
+ ["caliber_mm","Kaliiperi (mm)"],["bullet_length_mm","Luodin pituus (mm)"],["twist_mm","Rihlannousu (mm)"],["zero_temp_c","Kohdistuslämpö (°C)"],["zero_pressure_hpa","Kohdistuspaine (hPa)"]];
 function renderProfSel(){const o=st.profiles.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("");
   for(const id of ["profSel","profSel2"]){$(id).innerHTML=o;$(id).value=st.cur}sub()}
 function renderProf(){const p=st.profiles[st.cur];
@@ -479,11 +489,14 @@ let delArm=0;$("bDel").onclick=()=>{const now=Date.now();
 const SH=["amet","ws","wd","ang","tc","ph","rh"];
 for(const k of SH){$(k).value=st.shot[k];$(k).addEventListener("input",()=>{st.shot[k]=$(k).value;save();calcTa()})}
 function shotIn(){const s=st.shot;return {wind_speed:num(s.ws,0),wind_dir_deg:(num(s.wd,3)%12)*30,angle_deg:num(s.ang,0),temp_c:num(s.tc,15),pressure_hpa:num(s.ph,1013.25),humidity_pct:num(s.rh,50)}}
-function calcTa(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgTa");
-  if(err){m.textContent="Profiili: "+err;m.className="msg err";return}
-  const R=num(st.shot.amet,0);if(!(R>=10&&R<=3000)){m.textContent="Amet 10–3000 m";m.className="msg err";return}
+const LIM=[["ws","Tuuli",0,30,"m/s"],["wd","Tuulen suunta",0,12,"klo"],["ang","Kulma",-60,60,"°"],["tc","Lämpö",-50,50,"°C"],["ph","Paine",500,1100,"hPa"],["rh","Kosteus",0,100,"%"]];
+function shotErr(){for(const [k,n,lo,hi,u] of LIM){const v=num(st.shot[k],NaN);if(isNaN(v))return `${n} puuttuu`;if(v<lo||v>hi)return `${n} sallittu ${lo}…${hi} ${u}`}return null}
+function clearTa(){$("oK").textContent="–";$("oS").textContent="–";$("oKu").innerHTML="&nbsp;";$("oSu").innerHTML="&nbsp;";$("facts").innerHTML=""}
+function calcTa(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgTa"),bad=t=>{clearTa();m.textContent=t;m.className="msg err"};
+  if(err)return bad("Profiili: "+err);const se=shotErr();if(se)return bad(se);
+  const R=num(st.shot.amet,0);if(!(R>=10&&R<=3000))return bad("Amet 10–3000 m");
   const res=Core.solve(p,{...shotIn(),single_range_m:R}),r=res.rows[0];
-  if(!r){m.textContent="Ei ratkaisua – liian pitkä matka?";m.className="msg err";return}
+  if(!r)return bad("Ei ratkaisua: lentoaika yli 15 s – luoti aliääninen, matka liian pitkä tälle patruunalle");
   const moa=p.click_unit==="moa",u=moa?"MOA":"mrad",ev=moa?r.drop_moa:r.drop_mrad,wv=moa?r.wind_moa:r.wind_mrad;
   $("oK").textContent=fi(Math.abs(ev),2);$("oKu").textContent=`${u} ${ev>=0?"YLÖS":"ALAS"} · ${Math.round(Math.abs(r.drop_clicks))} nak`;
   $("oS").textContent=fi(Math.abs(wv),2);$("oSu").textContent=`${u} ${wv>=0?"OIK":"VAS"} · ${Math.round(Math.abs(r.wind_clicks))} nak`;
@@ -491,13 +504,14 @@ function calcTa(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgTa");
   const f=[["Nopeus",`${Math.round(r.vel)} m/s`],["Mach",fi(r.mach,2)],["Energia",`${Math.round(r.energy_j)} J`],["Lentoaika",`${fi(r.tof,2)} s`],
     ["Pudotus",`${fi(Math.abs(r.drop_cm),0)} cm`],["Piiruina",fi(r.drop_piiru,1)],["Tuulisiirtymä",`${fi(Math.abs(r.wind_cm),0)} cm`],["Lakikorkeus",apex]];
   $("facts").innerHTML=f.map(([k,v])=>`<div${k==="Lakikorkeus"?' class="w"':""}><span>${k}</span><span>${v}</span></div>`).join("");
-  m.textContent=r.mach<1.2?"TRANSONINEN – luoti lähellä äänennopeutta, epävarmuus kasvaa":"";m.className="msg"+(r.mach<1.2?" err":"")}
+  m.textContent=r.mach<1?"ALIÄÄNINEN – luoti on hidastunut alle äänennopeuden, tulos on epävarma":r.mach<1.2?"TRANSONINEN – luoti lähellä äänennopeutta, epävarmuus kasvaa":"";m.className="msg"+(r.mach<1.2?" err":"")}
 // ---------- TA-kortti ----------
 $("tk").innerHTML=st.card.map((c,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${esc(c.name)}" autocomplete="off" placeholder="kohde"></td><td><input data-i="${i}" data-f="amet" inputmode="numeric" value="${esc(c.amet)}"></td><td class="out" id="k${i}a"></td><td class="out" id="k${i}b"></td><td class="out" id="k${i}c"></td><td class="out" id="k${i}d"></td></tr>`).join("");
 $("tk").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.card[i][e.target.dataset.f]=e.target.value;save();if(e.target.dataset.f==="amet")calcCard()});
 function calcCard(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgK");
   for(let i=0;i<10;i++)for(const c of "abcd")$("k"+i+c).textContent="";
   if(err){m.textContent="Profiili: "+err;m.className="msg err";return}
+  {const se=shotErr();if(se){m.textContent="Tuliasema: "+se;m.className="msg err";return}}
   const list=st.card.map((c,i)=>({i,r:Math.round(num(c.amet,0))})).filter(x=>x.r>=10&&x.r<=3000).sort((a,b)=>a.r-b.r);
   m.textContent=`${p.name} · yksikkö ${p.click_unit==="moa"?"MOA":"mrad"}`;m.className="msg";if(!list.length)return;
   const res=Core.solve(p,{...shotIn(),ranges:list.map(x=>x.r)}),moa=p.click_unit==="moa";
@@ -511,33 +525,47 @@ function setSeg(id,attr,val){for(const b of $(id).children)b.classList.toggle("o
 $("tjMode").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.pos.mode=b.dataset.m;save();tjUi();calcTj()};
 $("unitSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.pos.unit=b.dataset.u;save();tjUi();calcTj()};
 const UN={piiru:"piirua",mil:"MILS"};
+const pid=v=>String(v??"").toUpperCase().replace(/\s/g,"");const PID_RE=/^[A-Z0-9ÅÄÖ-]{1,6}$/;
+function decYear(){const d=new Date(),y=d.getFullYear();return y+(d-new Date(y,0,1))/31557600000}
+function kokNow(w){const P=st.pos,a=num(P.kann,0)*(decYear()-num(P.kyear,2006));return (w==="35"?num(P.kok35,0):w==="34"?num(P.kok34,0):num(P.nek,0))+a}
+function ownZone(){try{return Core.parseMgrs(st.pos.own).zone}catch(e){return 35}}
+function taCorr(){const P=st.pos,f=Core.UNITS[P.unit]/6000,u=num(P.ucorr,0);
+  if(P.ref==="KOK"){const z=ownZone()===34?"34":"35";return {ref:"N",c:kokNow(z)*f+u,label:"Kok "+z}}
+  if(P.ref==="NEK")return {ref:"E",c:kokNow("nek")*f+u,label:"Nek + Nak"};
+  return {ref:P.ref,c:0,label:P.ref==="T"?"napapohjoinen":"kartta"}}
+const sgn=(x,d)=>(x>=0?"+":"−")+fi(Math.abs(x),d);
+function kokInfo(){const Y=Math.floor(decYear()),m=6400/6000;
+  $("kokInfo").textContent=`Vuonna ${Y}: Kok 35 ${sgn(kokNow("35"),0)} piirua (${sgn(kokNow("35")*m,0)} mil) · Kok 34 ${sgn(kokNow("34"),0)} (${sgn(kokNow("34")*m,0)} mil) · Nek ${sgn(kokNow("nek"),0)} (${sgn(kokNow("nek")*m,0)} mil)`}
 function tjUi(){setSeg("tjMode","m",st.pos.mode);setSeg("unitSeg","u",st.pos.unit);$("tjTa").hidden=st.pos.mode!=="ta";$("tjPp").hidden=st.pos.mode!=="pp";
-  const r=st.pos.ref;$("refNote").textContent=`Viite ${r}${r==="N"||r==="E"?`, korjaus ${st.pos.corr} + oma ${st.pos.ucorr}`:r==="T"?" (konvergenssi lasketaan)":" (karttasuunta)"} – muutetaan PP-sivulla.`}
-function findPt(n){const p=st.points.find(p=>Math.round(num(p.num,0))===n&&p.mgrs.trim());return p?p.mgrs:null}
+  const T=taCorr();$("refNote").textContent=`Korjaus: ${T.label}${T.ref==="N"||T.ref==="E"?` ${sgn(T.c,0)} ${UN[st.pos.unit]}${num(st.pos.ucorr,0)?" (sis. oman korj.)":""}`:""} – asetukset PP-sivulla.`;if($("kokInfo"))kokInfo()}
+function findPt(n){const p=st.points.find(p=>pid(p.num)===n&&p.mgrs.trim());return p?p.mgrs:null}
 let lastMgrs="";
+function brg(v,name){const b=Core.bearingValue(v);if(b==null)throw `${name} puuttuu`;const f=Core.UNITS[st.pos.unit];if(b<0||b>=f)throw `${name}: sallittu 0–${f-1} (${UN[st.pos.unit]})`;return b}
+function precNote(list){const w=list.map(([n,mg])=>[n,Core.precOf(mg)]).filter(([,p])=>p>1);return w.length?" · Huom. tarkkuus: "+w.map(([n,p])=>`${n} ${p>=1000?p/1000+" km":p+" m"}`).join(", "):""}
 function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textContent=mg;lastMgrs=mg==="–"?"":mg;$("tjFacts").innerHTML=f.map(([k,v])=>`<div${k==="Vyöh."?' class="w"':""}><span>${k}</span><span>${esc(v)}</span></div>`).join("")};
   try{let r;
-    if(P.mode==="pp"){const a=Math.round(num(P.ppA,0)),b=Math.round(num(P.ppB,0));if(!a||!b)throw "Anna PP-numerot";
+    if(P.mode==="pp"){const a=pid(P.ppA),b=pid(P.ppB);if(!a||!b)throw "Anna PP-tunnukset";
       const ma=findPt(a),mb=findPt(b);if(!ma)throw `PP ${a} puuttuu`;if(!mb)throw `PP ${b} puuttuu`;
-      r=Core.intersect(ma,Core.bearingValue(P.brgA),mb,Core.bearingValue(P.brgB),P.unit);
+      if(a===b)throw "PP A ja PP B ovat sama piste";r=Core.intersect(ma,brg(P.brgA,"Suunta A"),mb,brg(P.brgB,"Suunta B"),P.unit);
       out(r.mgrs,[[`PP${a}`,`${Math.round(r.distA)} m`],[`PP${b}`,`${Math.round(r.distB)} m`],["Leikkauskulma",`${Math.round(r.angle_deg)}°`],...(r.mgrs_natural?[["Vyöh.",r.mgrs_natural]]:[])]);
-      const weak=r.angle_deg<30||r.angle_deg>150;m.textContent=weak?"HEIKKO leikkauskulma – pieni suuntavirhe siirtää kohdetta paljon":"OK (leikkaus)";m.className="msg"+(weak?" err":"")}
-    else{let corr=num(P.corr,0);if(P.ref==="N"||P.ref==="E")corr+=num(P.ucorr,0);
-      if(!P.own.trim())throw "Anna oma sijainti";
-      r=Core.project(P.own,Core.bearingValue(P.brg),P.unit,P.ref,corr,num(P.dist,0));
-      out(r.mgrs,[["Karttasuunta",`${fi(r.grid_bearing,0)} ${UN[P.unit]}`],["Konvergenssi",`${fi(r.gamma,1)} (viite ${P.ref})`],...(r.mgrs_natural?[["Vyöh.",r.mgrs_natural]]:[])]);
-      m.textContent="OK";m.className="msg"}
+      const weak=r.angle_deg<30||r.angle_deg>150,pn=precNote([["PP "+a,ma],["PP "+b,mb]]);m.textContent=(weak?"HEIKKO leikkauskulma – pieni suuntavirhe siirtää kohdetta paljon":"OK (leikkaus)")+pn;m.className="msg"+(weak?" err":"")}
+    else{if(!P.own.trim())throw "Anna oma sijainti";const T=taCorr();
+      {const d=num(P.dist,NaN);if(!(d>0))throw "Etäisyys puuttuu tai ei ole positiivinen";r=Core.project(P.own,brg(P.brg,"Suunta"),P.unit,T.ref,T.c,d)}
+      out(r.mgrs,[["Karttasuunta",`${fi(r.grid_bearing,0)} ${UN[P.unit]}`],["Korjaus",`${T.label}${T.ref==="N"||T.ref==="E"?" "+sgn(T.c,0):""}`],...(r.mgrs_natural?[["Vyöh.",r.mgrs_natural]]:[])]);
+      m.textContent="OK"+precNote([["oma sijainti",P.own]]);m.className="msg"}
   }catch(e){out("–",[]);m.textContent=String(e);m.className="msg err"}}
 $("bCopy").onclick=async()=>{if(!lastMgrs)return;try{await navigator.clipboard.writeText(lastMgrs);$("msgTj").textContent="Kopioitu: "+lastMgrs}catch(e){$("msgTj").textContent="Kopiointi ei onnistunut"}};
 // ---------- PP ----------
-for(const k of ["ref","corr","ucorr"]){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi()})}
-function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" inputmode="numeric" placeholder="nro" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
+const PPS=["ref","ucorr","kok35","kok34","nek","kyear","kann"];for(const k of PPS){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi();calcTj()})}
+function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6" placeholder="tunnus" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
 function checkPts(){const used={},errs=[];document.querySelectorAll("#ppList input").forEach(el=>el.classList.remove("bad"));
-  st.points.forEach((p,i)=>{if(!p.mgrs.trim())return;const n=Math.round(num(p.num,0)),row=document.querySelectorAll("#ppList .pp")[i];
+  st.points.forEach((p,i)=>{if(!p.mgrs.trim())return;const n=pid(p.num),row=document.querySelectorAll("#ppList .pp")[i];
     try{Core.parseMgrs(p.mgrs)}catch(e){errs.push(`Rivi ${i+1}: ${e}`);row&&row.children[1].classList.add("bad")}
-    if(!(n>0)){errs.push(`Rivi ${i+1}: numero puuttuu`);row&&row.children[0].classList.add("bad")}
+    if(!PID_RE.test(n)){errs.push(`Rivi ${i+1}: tunnus puuttuu tai virheellinen (1–6 merkkiä, A–Ö ja 0–9)`);row&&row.children[0].classList.add("bad")}
     else if(used[n]){errs.push(`PP ${n} kahdesti`);row&&row.children[0].classList.add("bad")}used[n]=1});
   $("msgPp").textContent=errs[0]||"Pisteet tallennettu";$("msgPp").className="msg"+(errs.length?" err":"")}
+$("ppList").addEventListener("change",e=>{if(e.target.dataset.f==="num"){const v=pid(e.target.value);e.target.value=v;st.points[e.target.dataset.i].num=v;save();checkPts()}});
+for(const k of ["ppA","ppB"])$(k).addEventListener("change",()=>{const v=pid($(k).value);$(k).value=v;st.pos[k]=v;save();calcTj()});
 $("ppList").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.points[i][e.target.dataset.f]=e.target.value;save();checkPts()});
 // ---------- yötila ----------
 function applyNight(){document.body.classList.toggle("night",!!st.night);document.querySelector('meta[name=theme-color]').content=st.night?"#000000":"#14190f"}
@@ -552,11 +580,11 @@ lock.addEventListener("pointerdown",e=>{e.preventDefault();clearTimeout(darkT);l
 const rel=()=>{if(hold==null)return;hold=null;cancelAnimationFrame(raf);ring.style.strokeDashoffset=C;$("lkTxt").textContent="LUKITTU – pidä sormea 3 s";dimLater()};
 lock.addEventListener("pointerup",rel);lock.addEventListener("pointercancel",rel);lock.addEventListener("contextmenu",e=>e.preventDefault());
 // ---------- varmuuskopio ja nollaus ----------
-$("bExp").onclick=async()=>{const t=JSON.stringify(st);$("bk").value=t;try{await navigator.clipboard.writeText(t);$("msgP").textContent="Tiedot kopioitu leikepöydälle"}catch(e){$("msgP").textContent="Kopioi teksti kentästä"}$("msgP").className="msg"};
-$("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.profiles.length)throw 0;localStorage.setItem(KEY,JSON.stringify(s));st=load();init();$("msgP").textContent="Tiedot palautettu";$("msgP").className="msg"}catch(e){$("msgP").textContent="Teksti ei ole kelvollinen varmuuskopio";$("msgP").className="msg err"}};
+$("bExp").onclick=async()=>{const c=JSON.parse(JSON.stringify(st));if(c.map)c.map.key="";const t=JSON.stringify(c);$("bk").value=t;try{await navigator.clipboard.writeText(t);$("msgP").textContent="Tiedot kopioitu leikepöydälle"}catch(e){$("msgP").textContent="Kopioi teksti kentästä"}$("msgP").className="msg"};
+$("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.profiles.length)throw 0;if(s.map&&!s.map.key&&st.map&&st.map.key)s.map.key=st.map.key;localStorage.setItem(KEY,JSON.stringify(s));st=load();init();$("msgP").textContent="Tiedot palautettu";$("msgP").className="msg"}catch(e){$("msgP").textContent="Teksti ei ole kelvollinen varmuuskopio";$("msgP").className="msg err"}};
 {const b=$("bReset"),bar=b.querySelector("i"),lbl=b.querySelector("span");let t0=null,rf=null;
  const step=()=>{if(t0==null)return;const p=Math.min(1,(performance.now()-t0)/10000);bar.style.width=p*100+"%";lbl.textContent=p<1?`Pidä… ${Math.ceil(10-p*10)} s`:"";
-   if(p>=1){t0=null;try{localStorage.removeItem(KEY)}catch(e){}st=fresh();save();init();show("prof");$("msgP").textContent="NOLLATTU – kaikki tiedot poistettu";$("msgP").className="msg err";bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus";return}rf=requestAnimationFrame(step)};
+   if(p>=1){t0=null;try{localStorage.removeItem(KEY)}catch(e){}try{caches.delete("ta-tiles-1")}catch(e){}st=fresh();save();init();show("prof");$("msgP").textContent="NOLLATTU – kaikki tiedot poistettu";$("msgP").className="msg err";bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus";return}rf=requestAnimationFrame(step)};
  b.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();step()});
  const stop=()=>{t0=null;cancelAnimationFrame(rf);bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus"};
  b.addEventListener("pointerup",stop);b.addEventListener("pointerleave",stop);b.addEventListener("pointercancel",stop);b.addEventListener("contextmenu",e=>e.preventDefault())}
@@ -568,6 +596,14 @@ $("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.
  ["Liikennemerkit (Suomi)",[["Varoitusmerkki, kolmion sivu (normaali)",900],["Varoitusmerkki, kolmion sivu (pieni)",600],["Varoitusmerkki, kolmion sivu (suuri)",1350],
   ["Pyöreä kielto-/määräysmerkki, halkaisija (normaali)",640],["Pyöreä merkki, halkaisija (pieni)",400],["Pyöreä merkki, halkaisija (suuri)",900],
   ["Väistämisvelvollisuus, kolmion sivu (normaali)",900],["Liikennemerkkipylvään tehostamismerkki, korkeus",900]]],
+ ["Tieliikenne (Suomi)",[["Ajoneuvon suurin leveys (kuorma-/linja-auto)",2550],["Ajoneuvon suurin korkeus",4400],["Kuorma-auton suurin pituus",13000],["Puoliperävaunuyhdistelmä, pituus enint.",23000],["Täysperävaunu-/moduuliyhdistelmä, pituus enint.",34500],
+   ["Rekisterikilpi, matala EU, leveys",442],["Rekisterikilpi, pitkä, leveys",397],["Rekisterikilpi, lyhyt, leveys",338],["Rekisterikilpi, korkeus",118],
+   ["Keskiviiva >50 km/h, viiva",3000],["Keskiviiva >50 km/h, viiva + väli",12000],["Keskiviiva ≤50 km/h, viiva",1000],["Keskiviiva ≤50 km/h, viiva + väli",4000],["Liikennemerkin alareuna, maantie",2500]]],
+ ["Rakennukset ja rakenteet",[["Ovi karmeineen, korkeus",2090],["Ovi 9x21 karmeineen, leveys",890],["Ovi 10x21 karmeineen, leveys",990],
+   ["Kontti 20 ft, pituus",6058],["Kontti, leveys",2438],["Kontti 20/40 ft, korkeus",2591],["Kontti 40 ft, pituus",12192],["Kontti 40 ft High Cube, korkeus",2896]]],
+ ["Urheilupaikat",[["Jalkapallomaali, leveys",7320],["Jalkapallomaali, korkeus",2440],["Bandymaali, leveys",3500],["Bandymaali, korkeus",2100]]],
+ ["Vesillä (keskimääräiset mitat)",[["Soutuvene, pituus (keskim.)",4600],["Soutuvene, leveys (keskim.)",1550],["Vesiskootteri, pituus (keskim.)",3400],["Vesiskootteri, leveys (keskim.)",1250]]],
+ ["Maaseutu (likiarvo)",[["Pyöröpaali, halkaisija (1200–1500, likiarvo)",1350],["Pyöröpaali, leveys (likiarvo)",1200]]],
  ["Muut (likimääräiset)",[["Aikuinen ihminen, pituus",1750],["Ihminen, hartioiden leveys",450],["Henkilöauto, korkeus",1500],["Henkilöauto, leveys",1800],["Ovi, korkeus",2000]]]];
  let o='<option value="">– valitse –</option>';
  for(const [g,list] of PRE){o+=`<optgroup label="${esc(g)}">`;for(const it of list){
@@ -601,9 +637,9 @@ const UNF=()=>Core.UNITS[st.pos.unit];
 function fmtB(v){const f=UNF();let r=Math.round(v)%f;if(r<0)r+=f;return String(Math.floor(r/100)).padStart(2,"0")+"-"+String(r%100).padStart(2,"0")}
 function size(){const t=wrap.getBoundingClientRect().top,b=$("nav").getBoundingClientRect().top;wrap.style.height=Math.max(260,b-t)+"px";W=wrap.clientWidth;H=wrap.clientHeight}
 function tm(mg){try{return Core.mgrsToTm(mg)}catch(e){return null}}
-function pts(){return st.points.map((p,i)=>({i,num:Math.round(num(p.num,0)),t:p.mgrs.trim()?tm(p.mgrs):null})).filter(p=>p.t&&p.num>0)}
+function pts(){return st.points.map((p,i)=>({i,num:pid(p.num),t:p.mgrs.trim()?tm(p.mgrs):null})).filter(p=>p.t&&p.num)}
 function geom(){const P=st.pos,g={rays:[],target:null,own:P.own.trim()?tm(P.own):null};
-  try{if(P.mode==="pp"){const a=Math.round(num(P.ppA,0)),b=Math.round(num(P.ppB,0)),ps=pts(),A=ps.find(p=>p.num===a),B=ps.find(p=>p.num===b);
+  try{if(P.mode==="pp"){const a=pid(P.ppA),b=pid(P.ppB),ps=pts(),A=ps.find(p=>p.num===a),B=ps.find(p=>p.num===b);
       const ba=Core.bearingValue(P.brgA),bb=Core.bearingValue(P.brgB);let T=null;
       if(A&&B&&ba!=null&&bb!=null){try{T=tm(Core.intersect(st.points[A.i].mgrs,ba,st.points[B.i].mgrs,bb,P.unit).mgrs)}catch(e){}}
       const za=A?A.t.zone:null;
@@ -611,8 +647,8 @@ function geom(){const P=st.pos,g={rays:[],target:null,own:P.own.trim()?tm(P.own)
         const z=za||X.t.zone,d=Core.tmBearingToZone(X.t.E,X.t.N,0,z),br=bv*2*Math.PI/UNF()-d,L=T?Math.hypot(T.E-X.t.E,T.N-X.t.N)*1.15:8000;
         g.rays.push([X.t.E,X.t.N,X.t.E+L*Math.sin(br),X.t.N+L*Math.cos(br)])}
       g.target=T}
-    else if(g.own){let corr=num(P.corr,0);if(P.ref==="N"||P.ref==="E")corr+=num(P.ucorr,0);
-      const r=Core.project(P.own,Core.bearingValue(P.brg),P.unit,P.ref,corr,num(P.dist,0));g.target=tm(r.mgrs);g.rays.push([g.own.E,g.own.N,g.target.E,g.target.N])}}catch(e){}
+    else if(g.own){const T=taCorr();
+      const r=Core.project(P.own,Core.bearingValue(P.brg),P.unit,T.ref,T.c,num(P.dist,0));g.target=tm(r.mgrs);g.rays.push([g.own.E,g.own.N,g.target.E,g.target.N])}}catch(e){}
   return g}
 function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.round(z))),tM=TS*R0/2**L,r=res();
   const key=mv().key.trim(),need=new Set();
@@ -625,7 +661,7 @@ function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.roun
   const g=geom(),A=getComputedStyle(document.body).getPropertyValue("--acc").trim(),HOT=getComputedStyle(document.body).getPropertyValue("--hot").trim();let o="";
   for(const [a,b,c,d] of g.rays){const [x1,y1]=toS(a,b),[x2,y2]=toS(c,d);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="5" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HOT}" stroke-width="2.5"/>`}
   if(live){const [x1,y1]=toS(live.E0,live.N0),[x2,y2]=toS(live.E1,live.N1);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="6" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="3" stroke-dasharray="8 5"/>`}
-  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);o+=`<circle cx="${x}" cy="${y}" r="13" fill="#14190f" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${p.num}</text>`}
+  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);{const L=p.num.length,rr=L<=2?13:L<=3?16:20,fs=L<=3?13:11;o+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="#14190f" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${esc(p.num)}</text>`}}
   if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="#14190f" stroke="#7fd1ff" stroke-width="2.5"/>`}
   if(g.target){const [x,y]=toS(g.target.E,g.target.N);o+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${HOT}" stroke-width="3"/><path d="M${x-18} ${y}H${x+18}M${x} ${y-18}V${y+18}" stroke="${HOT}" stroke-width="2.5"/>`}
   ov.innerHTML=o;
@@ -656,13 +692,13 @@ wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!G)return;const 
   if(G.t==="meas"){const [E,N]=toW(x,y);live.E1=E;live.N1=N;const b=liveBearing();msg=`${G.h.kind==="pp"?"PP"+G.h.p.num:"Oma"} → ${fmtB(b.v)} · ${Math.round(b.d)} m`;req();return}
   if(G.t==="drag"){const [E,N]=toW(x,y);st.points[G.h.p.i].mgrs=Core.tmToMgrs(E,N);req()}});
 function liveBearing(){const h=G.h,dE=live.E1-live.E0,dN=live.N1-live.N0,bt=Math.atan2(dE,dN),d=Math.hypot(dE,dN),f=UNF();
-  let zone,b;if(h.kind==="pp"){const slot=pickSlot(h.p.num),A=pts().find(p=>p.num===Math.round(num(st.pos.ppA,0)));
+  let zone,b;if(h.kind==="pp"){const slot=pickSlot(h.p.num),A=pts().find(p=>p.num===pid(st.pos.ppA));
       zone=(slot==="B"&&A&&A.num!==h.p.num)?A.t.zone:h.p.t.zone;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone)}
-  else{zone=h.t.zone;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone);const R=st.pos.ref,g=Core.convergence(st.pos.own);
-    let c=num(st.pos.corr,0);if(R==="N"||R==="E")c+=num(st.pos.ucorr,0);c=c*2*Math.PI/f;
+  else{zone=h.t.zone;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone);const T=taCorr(),R=T.ref,g=Core.convergence(st.pos.own);
+    const c=T.c*2*Math.PI/f;
     if(R==="N")b-=c;else if(R==="E")b=b-c+g;else if(R==="T")b+=g}
   return {v:b*f/(2*Math.PI),d}}
-function pickSlot(n){const P=st.pos,a=Math.round(num(P.ppA,0)),b=Math.round(num(P.ppB,0));if(n===a)return "A";if(n===b)return "B";
+function pickSlot(n){const P=st.pos,a=pid(P.ppA),b=pid(P.ppB);if(n===a)return "A";if(n===b)return "B";
   if(!a||!P.brgA)return "A";if(!b||!P.brgB)return "B";return st.map.slot==="A"?"B":"A"}
 function end(e){if(!P.has(e.pointerId))return;const [x,y]=xy(e);P.delete(e.pointerId);if(!G)return;
   if(G.t==="pinch"){if(P.size===0)G=null;else G={t:"none"};save();return}
@@ -676,8 +712,8 @@ function end(e){if(!P.has(e.pointerId))return;const [x,y]=xy(e);P.delete(e.point
     save();sync();req()}}
 wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);
 wrap.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=xy(e);zoomAt(x,y,mv().z-e.deltaY/300)},{passive:false});
-function addPP(E,N){const used=new Set(st.points.map(p=>Math.round(num(p.num,0))));const i=st.points.findIndex(p=>!p.mgrs.trim());
-  if(i<0){msg="Kaikki 12 riviä käytössä – poista piste PP-sivulla";req();return}let n=1;while(used.has(n))n++;
+function addPP(E,N){const used=new Set(st.points.map(p=>pid(p.num)));const i=st.points.findIndex(p=>!p.mgrs.trim());
+  if(i<0){msg="Kaikki 20 riviä käytössä – poista piste PP-sivulla";req();return}let n=1;while(used.has(String(n)))n++;
   st.points[i]={num:String(n),mgrs:Core.tmToMgrs(E,N)};msg=`PP ${n} lisätty: ${st.points[i].mgrs}`;save();sync();req()}
 function sync(){for(const k of ["own","brg","dist","ppA","brgA","ppB","brgB"])$(k).value=st.pos[k];tjUi();calcTj()}
 $("mModes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.mm;msg="";for(const x of $("mModes").children)x.classList.toggle("on",x===b);req()};
@@ -716,7 +752,7 @@ function addPm(root){root.querySelectorAll("input[data-neg]:not([data-pm])").for
   b.onclick=()=>{const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+(v||"0");el.dispatchEvent(new Event("input",{bubbles:true}))};w.appendChild(b)})}
 new MutationObserver(()=>addPm(document.body)).observe(document.body,{childList:true,subtree:true});addPm(document.body);
 // ---------- käynnistys ----------
-function init(){for(const k of SH)$(k).value=st.shot[k];for(const k of PO)$(k).value=st.pos[k];for(const k of ["ref","corr","ucorr"])$(k).value=st.pos[k];
+function init(){for(const k of SH)$(k).value=st.shot[k];for(const k of PO)$(k).value=st.pos[k];for(const k of PPS)$(k).value=st.pos[k];
   $("tk").querySelectorAll("input").forEach(el=>{el.value=st.card[el.dataset.i][el.dataset.f]});
   renderProfSel();renderProf();applyNight();tjUi();calcTa();calcCard();calcTj();renderPts();if(window.triInit)triInit()}
 init();

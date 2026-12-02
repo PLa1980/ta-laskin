@@ -1,5 +1,5 @@
 // TA-laskin: sovellus ja tallennetut karttaruudut välimuistista -> toimii ilman verkkoa
-const C="ta-laskin-web-1.2",T="ta-tiles-1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const C="ta-laskin-web-1.6",T="ta-tiles-1",F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==T).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);
