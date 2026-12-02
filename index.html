@@ -71,8 +71,8 @@ td:first-child{text-align:left}
 .tk input{min-height:40px;padding:8px;font-size:16px}
 .tk td.out{white-space:nowrap;color:var(--acc);font-weight:600}
 .pp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-bottom:8px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 12px inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 11px inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav button.on{color:var(--acc)}
 #lock{position:fixed;inset:0;z-index:20;background:#000;display:none;place-items:center;touch-action:none}
@@ -86,6 +86,24 @@ nav button.on{color:var(--acc)}
 details summary{min-height:44px;display:flex;align-items:center;color:var(--mut);cursor:pointer}
 textarea{min-height:120px;font-size:13px}
 .note{font-size:13px;color:var(--mut)}
+#mapWrap{position:relative;overflow:hidden;background:#262b22;touch-action:none;height:60vh;-webkit-user-select:none;user-select:none}
+#tiles{position:absolute;inset:0}#tiles img{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mt{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:space-between;pointer-events:none}
+.mt .grp{display:flex;gap:6px;pointer-events:auto}
+.mz{position:absolute;right:8px;top:40%;display:flex;flex-direction:column;gap:6px}.mz .mb{font-size:22px}
+.mb{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(20,25,15,.9);color:var(--ink);font:600 14px inherit}
+.mb.on{background:var(--acc);color:#14190f;border-color:var(--acc)}
+body.night .mb{background:rgba(0,0,0,.9)}body.night .mb.on{background:#3a0000;color:#ff3b2f}
+#mInfo{position:absolute;left:8px;right:8px;bottom:24px;background:rgba(20,25,15,.93);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
+#mInfo:empty{display:none}#mInfo b{color:var(--acc)}
+body.night #mInfo{background:rgba(0,0,0,.93)}
+.attr,#scale{position:absolute;bottom:3px;font-size:11px;color:#111;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:3px}
+.attr{right:6px}#scale{left:8px}
+body.night #tiles{filter:grayscale(1) brightness(.45) sepia(1) hue-rotate(-50deg) saturate(5)}
+body.mapon main{padding:0;max-width:none}
+#mSet{margin:12px 14px}
+.prog{height:8px;border-radius:4px;background:var(--inp);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -172,6 +190,30 @@ textarea{min-height:120px;font-size:13px}
   <div class="card" id="ppList"></div>
 </section>
 
+<!-- KARTTA -->
+<section id="s-map">
+  <div id="mapWrap">
+    <div id="tiles"></div><svg id="ov"></svg>
+    <div class="mt">
+      <div class="grp" id="mModes"><button class="mb on" data-mm="pan">Siirrä</button><button class="mb" data-mm="add">+PP</button><button class="mb" data-mm="meas">Mittaa</button></div>
+      <div class="grp"><button class="mb" id="mFit" aria-label="Näytä pisteet">⌖</button><button class="mb" id="mGear" aria-label="Kartta-asetukset">⚙</button></div>
+    </div>
+    <div class="mz"><button class="mb" id="mIn" aria-label="Lähennä">+</button><button class="mb" id="mOut" aria-label="Loitonna">−</button></div>
+    <div id="mInfo"></div><div id="scale"></div><div class="attr">© Maanmittauslaitos</div>
+  </div>
+  <div class="card" id="mSet" hidden>
+    <label>MML API-avain<input id="mKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="liitä avain tähän"></label>
+    <p class="note">Avain on ilmainen: <a href="https://www.maanmittauslaitos.fi/en/node/13473" style="color:var(--acc)">MML:n ohje API-avaimesta</a>. Avain tallentuu vain tähän puhelimeen.</p>
+    <label>Tallennettava tarkkuus<select id="mDet"><option value="12">2 m (normaali)</option><option value="13">1 m (tarkka)</option><option value="14">0,5 m (erittäin tarkka)</option></select></label>
+    <p class="note" id="mEst"></p>
+    <div class="prog"><i id="mBar"></i></div>
+    <div class="row"><button class="btn pri" id="mDl">Tallenna näkyvä alue</button><button class="btn" id="mStop" hidden>Keskeytä</button></div>
+    <p class="note" id="mStore"></p>
+    <button class="btn warn" id="mClear">Tyhjennä tallennetut kartat</button>
+    <p class="note">Karttoja haettaessa MML:n palvelin näkee haetun alueen ja IP-osoitteen. Tallenna alueet etukäteen ja käytä puhelinta maastossa lentotilassa.</p>
+  </div>
+</section>
+
 <!-- PROFIILI -->
 <section id="s-prof">
   <div class="card">
@@ -198,6 +240,7 @@ textarea{min-height:120px;font-size:13px}
   <button data-s="kortti"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>TA-kortti</button>
   <button data-s="tj"><svg viewBox="0 0 24 24"><path d="M12 3l3 7-3 11-3-11z"/><circle cx="12" cy="10" r="1.5"/></svg>TJ</button>
   <button data-s="pp"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>PP</button>
+  <button data-s="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kartta</button>
   <button data-s="prof"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg>Profiili</button>
 </nav>
 
@@ -306,7 +349,7 @@ const COLS=["ABCDEFGH","JKLMNPQR","STUVWXYZ"],ROWS="ABCDEFGHJKLMNPQRSTUV";
 const pad=(v,d)=>String(v).padStart(d,"0");
 function utmToMgrs(E,N,zone,lat){const band=bandOf(lat);if(!band)throw "Napa-alue ei tuettu";
   const set=COLS[(zone-1)%3],col=set[floor(E/1e5)-1],row=ROWS[(floor(N/1e5)+(zone%2===0?5:0))%20];
-  return `${zone}${band} ${col}${row} ${pad(floor(E%1e5),5)} ${pad(floor(N%1e5),5)}`}
+  const e5=floor(E%1e5+1e-4)%1e5,n5=floor(N%1e5+1e-4)%1e5;return `${zone}${band} ${col}${row} ${pad(e5,5)} ${pad(n5,5)}`}
 function llToMgrs(lat,lon){const u=llToUtm(lat,lon);return utmToMgrs(u.E,u.N,u.zone,lat)}
 function parseMgrs(str){if(!str)throw "MGRS puuttuu";const s=str.toUpperCase().replace(/[^0-9A-Z]/g,"");
   const m=/^(\d{1,2})([A-Z])([A-Z])([A-Z])(\d*)$/.exec(s);
@@ -347,14 +390,21 @@ function intersect(mA,bA,mB,bB,unit){let PA,PB;
   return {mgrs:utmToMgrs(E,N,PA.zone,lat),mgrs_natural:nat!==PA.zone?llToMgrs(lat,lon):null,distA:t/PA.k,distB:u/PB.k,angle_deg:ang*R2D}}
 function bearingValue(s){s=String(s||"").trim();if(!/\d/.test(s))return null;
   const m=/^(\d+)\s*-\s*(\d+)$/.exec(s);if(m)return +m[1]*100+ +m[2];const v=parseFloat(s.replace(",","."));return isNaN(v)?null:v}
-return {solve,validate,defaultProfile,parseMgrs,project,intersect,llToMgrs,bearingValue,UNITS};
+// ---------- ETRS-TM35FIN (= UTM 35, ETRS89 ~ WGS84 < 1 m) ----------
+function mgrsToTm(mg){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south),u=llToUtm(lat,lon,35);return {E:u.E,N:u.N,zone:p.zone}}
+function tmToMgrs(E,N){const [lat,lon]=utmToLl(E,N,35,false);return llToMgrs(lat,lon)}
+// TM35-karttasuunta (rad) pisteessä E,N -> karttasuunta vyöhykkeen 'zone' ruudukossa (rad)
+function tmBearingToZone(E,N,b,zone){if(zone===35)return b;const [lat,lon]=utmToLl(E,N,35,false);return b+llToUtm(lat,lon,35).gamma-llToUtm(lat,lon,zone).gamma}
+// meridiaanikonvergenssi MGRS-pisteessä sen omassa vyöhykkeessä, rad
+function convergence(mg){const p=parseMgrs(mg),[lat,lon]=utmToLl(p.E,p.N,p.zone,p.south);return llToUtm(lat,lon,p.zone).gamma}
+return {solve,validate,defaultProfile,parseMgrs,project,intersect,llToMgrs,bearingValue,UNITS,mgrsToTm,tmToMgrs,tmBearingToZone,convergence};
 })();
 if(typeof module!=="undefined")module.exports=Core;
 
 </script>
 <script>
 {
-const VERSION="web 1.0";
+const VERSION="web 1.1";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
@@ -363,16 +413,16 @@ const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
 const KEY="ta-laskin-v1";let st,storeOk=true;
 function fresh(){return {profiles:[Core.defaultProfile()],cur:0,shot:{amet:"300",ws:"0",wd:"3",ang:"0",tc:"15",ph:"1013",rh:"50"},
   card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"K",corr:"0",ucorr:"0"},
-  points:Array.from({length:12},()=>({num:"",mgrs:""})),night:false}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos}}}}catch(e){storeOk=false}return fresh()}
+  points:Array.from({length:12},()=>({num:"",mgrs:""})),night:false,map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false}}
 st=load();
 // ---------- navigointi ----------
-const TITLES={ta:"Tuliasema",kortti:"TA-kortti",tj:"Tulenjohto",pp:"Paikkapisteet",prof:"Profiili"};
+const TITLES={ta:"Tuliasema",kortti:"TA-kortti",tj:"Tulenjohto",pp:"Paikkapisteet",map:"Kartta",prof:"Profiili"};
 let page="ta";
 function show(s){page=s;for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
   for(const sec of document.querySelectorAll("section"))sec.classList.toggle("on",sec.id==="s-"+s);
-  $("ttl").firstChild.nodeValue=TITLES[s];sub();if(s==="kortti")calcCard();if(s==="tj")calcTj();if(s==="pp")renderPts();window.scrollTo(0,0)}
+  $("ttl").firstChild.nodeValue=TITLES[s];sub();if(s==="kortti")calcCard();if(s==="tj")calcTj();if(s==="pp")renderPts();document.body.classList.toggle("mapon",s==="map");if(s==="map")Map2.open();window.scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)});
 function sub(){$("sub").textContent=(st.profiles[st.cur]||{}).name||""}
 // ---------- profiilit ----------
@@ -481,6 +531,128 @@ $("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.
  b.addEventListener("pointerdown",e=>{e.preventDefault();t0=performance.now();step()});
  const stop=()=>{t0=null;cancelAnimationFrame(rf);bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus"};
  b.addEventListener("pointerup",stop);b.addEventListener("pointerleave",stop);b.addEventListener("pointercancel",stop);b.addEventListener("contextmenu",e=>e.preventDefault())}
+// ---------- KARTTA (MML maastokartta, ETRS-TM35FIN) ----------
+const Map2=(()=>{
+const X0=-548576,Y0=8388608,TS=256,R0=8192,HOST="https://avoin-karttakuva.maanmittauslaitos.fi",TC="ta-tiles-1";
+const wrap=$("mapWrap"),tl=$("tiles"),ov=$("ov"),info=$("mInfo");const imgs=new Map();let W=0,H=0,mode="pan",msg="",live=null,dlStop=false;
+const mv=()=>st.map;const res=()=>R0/2**mv().z;
+const path=(L,r,c)=>`/avoin/wmts/1.0.0/maastokartta/default/ETRS-TM35FIN/${L}/${r}/${c}.png`;
+const url=(L,r,c)=>HOST+path(L,r,c)+"?api-key="+encodeURIComponent(mv().key.trim());
+const toS=(E,N)=>[W/2+(E-mv().E)/res(),H/2-(N-mv().N)/res()];
+const toW=(x,y)=>[mv().E+(x-W/2)*res(),mv().N-(y-H/2)*res()];
+const UNF=()=>Core.UNITS[st.pos.unit];
+function fmtB(v){const f=UNF();let r=Math.round(v)%f;if(r<0)r+=f;return String(Math.floor(r/100)).padStart(2,"0")+"-"+String(r%100).padStart(2,"0")}
+function size(){const t=wrap.getBoundingClientRect().top,b=$("nav").getBoundingClientRect().top;wrap.style.height=Math.max(260,b-t)+"px";W=wrap.clientWidth;H=wrap.clientHeight}
+function tm(mg){try{return Core.mgrsToTm(mg)}catch(e){return null}}
+function pts(){return st.points.map((p,i)=>({i,num:Math.round(num(p.num,0)),t:p.mgrs.trim()?tm(p.mgrs):null})).filter(p=>p.t&&p.num>0)}
+function geom(){const P=st.pos,g={rays:[],target:null,own:P.own.trim()?tm(P.own):null};
+  try{if(P.mode==="pp"){const a=Math.round(num(P.ppA,0)),b=Math.round(num(P.ppB,0)),ps=pts(),A=ps.find(p=>p.num===a),B=ps.find(p=>p.num===b);
+      const ba=Core.bearingValue(P.brgA),bb=Core.bearingValue(P.brgB);let T=null;
+      if(A&&B&&ba!=null&&bb!=null){try{T=tm(Core.intersect(st.points[A.i].mgrs,ba,st.points[B.i].mgrs,bb,P.unit).mgrs)}catch(e){}}
+      const za=A?A.t.zone:null;
+      for(const [X,bv] of [[A,ba],[B,bb]]){if(!X||bv==null)continue;
+        const z=za||X.t.zone,d=Core.tmBearingToZone(X.t.E,X.t.N,0,z),br=bv*2*Math.PI/UNF()-d,L=T?Math.hypot(T.E-X.t.E,T.N-X.t.N)*1.15:8000;
+        g.rays.push([X.t.E,X.t.N,X.t.E+L*Math.sin(br),X.t.N+L*Math.cos(br)])}
+      g.target=T}
+    else if(g.own){let corr=num(P.corr,0);if(P.ref==="N"||P.ref==="E")corr+=num(P.ucorr,0);
+      const r=Core.project(P.own,Core.bearingValue(P.brg),P.unit,P.ref,corr,num(P.dist,0));g.target=tm(r.mgrs);g.rays.push([g.own.E,g.own.N,g.target.E,g.target.N])}}catch(e){}
+  return g}
+function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.round(z))),tM=TS*R0/2**L,r=res();
+  const key=mv().key.trim(),need=new Set();
+  if(key){const [e0,n1]=toW(0,0),[e1,n0]=toW(W,H),c0=Math.max(0,Math.floor((e0-X0)/tM)),c1=Math.floor((e1-X0)/tM),r0=Math.max(0,Math.floor((Y0-n1)/tM)),r1=Math.floor((Y0-n0)/tM);
+    for(let rr=r0;rr<=r1;rr++)for(let c=c0;c<=c1;c++){const k=L+"/"+rr+"/"+c;need.add(k);let im=imgs.get(k);
+      if(!im){im=new Image();im.alt="";im.onerror=()=>{im.style.visibility="hidden"};im.src=url(L,rr,c);tl.appendChild(im);imgs.set(k,im)}
+      const [x,y]=toS(X0+c*tM,Y0-rr*tM),sz=tM/r;im.style.left=x+"px";im.style.top=y+"px";im.style.width=im.style.height=(sz+.6)+"px"}}
+  for(const [k,im] of imgs)if(!need.has(k)){im.remove();imgs.delete(k)}
+  // päällys
+  const g=geom(),A=getComputedStyle(document.body).getPropertyValue("--acc").trim(),HOT=getComputedStyle(document.body).getPropertyValue("--hot").trim();let o="";
+  for(const [a,b,c,d] of g.rays){const [x1,y1]=toS(a,b),[x2,y2]=toS(c,d);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="5" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HOT}" stroke-width="2.5"/>`}
+  if(live){const [x1,y1]=toS(live.E0,live.N0),[x2,y2]=toS(live.E1,live.N1);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="6" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="3" stroke-dasharray="8 5"/>`}
+  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);o+=`<circle cx="${x}" cy="${y}" r="13" fill="#14190f" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${p.num}</text>`}
+  if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="#14190f" stroke="#7fd1ff" stroke-width="2.5"/>`}
+  if(g.target){const [x,y]=toS(g.target.E,g.target.N);o+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${HOT}" stroke-width="3"/><path d="M${x-18} ${y}H${x+18}M${x} ${y-18}V${y+18}" stroke="${HOT}" stroke-width="2.5"/>`}
+  ov.innerHTML=o;
+  // mittakaava
+  const nice=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];let m=nice.find(v=>v/r>=70)||100000;$("scale").textContent=(m>=1000?m/1000+" km":m+" m")+" ≈ "+Math.round(m/r)+" px";
+  showInfo(g)}
+function showInfo(g){const P=st.pos;let t=msg?esc(msg)+"<br>":"";
+  if(!mv().key.trim())t="Syötä MML API-avain asetuksiin (⚙), niin kartta näkyy.";
+  else if(P.mode==="pp"&&P.ppA&&P.brgA)t+=`PP${esc(P.ppA)} ${esc(P.brgA)}${P.ppB&&P.brgB?` · PP${esc(P.ppB)} ${esc(P.brgB)}`:""}${g.target?` → <b>${esc(Core.tmToMgrs(g.target.E,g.target.N))}</b>`:""}`;
+  else if(P.mode==="ta"&&g.target)t+=`Oma → ${esc(P.brg)} · ${esc(P.dist)} m → <b>${esc(Core.tmToMgrs(g.target.E,g.target.N))}</b>`;
+  else if(!msg)t=mode==="add"?"Napauta karttaa lisätäksesi PP:n. Vedä pistettä siirtääksesi.":mode==="meas"?"Vedä paikkapisteestä tai omasta sijainnista kohteeseen.":"";
+  info.innerHTML=t}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+function zoomAt(x,y,nz){nz=Math.max(1,Math.min(16,nz));const [E,N]=toW(x,y);mv().z=nz;const [E2,N2]=toW(x,y);mv().E+=E-E2;mv().N+=N-N2;req()}
+function hit(x,y){let best=null,bd=30;for(const p of pts()){const [px,py]=toS(p.t.E,p.t.N),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best={kind:"pp",p}}}
+  const o=st.pos.own.trim()?tm(st.pos.own):null;if(o){const [px,py]=toS(o.E,o.N),d=Math.hypot(px-x,py-y);if(d<bd)best={kind:"own",t:o}}return best}
+const P=new Map();let G=null;
+const xy=e=>{const r=wrap.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mb"))return;wrap.setPointerCapture(e.pointerId);const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
+  if(P.size===2){live=null;const [a,b]=[...P.values()];G={t:"pinch",d0:Math.hypot(a[0]-b[0],a[1]-b[1]),z0:mv().z};req();return}
+  if(P.size>2)return;msg="";const h=hit(x,y);
+  if(mode==="meas"&&h){const t=h.kind==="pp"?h.p.t:h.t;G={t:"meas",h};live={E0:t.E,N0:t.N,E1:t.E,N1:t.N};req();return}
+  if(mode==="add"&&h&&h.kind==="pp"){G={t:"drag",h};return}
+  G={t:"pan",x,y,x0:x,y0:y}});
+wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!G)return;const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
+  if(G.t==="pinch"&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,G.z0+Math.log2(d/G.d0));return}
+  if(G.t==="pan"){mv().E-=(x-G.x)*res();mv().N+=(y-G.y)*res();G.x=x;G.y=y;req();return}
+  if(G.t==="meas"){const [E,N]=toW(x,y);live.E1=E;live.N1=N;const b=liveBearing();msg=`${G.h.kind==="pp"?"PP"+G.h.p.num:"Oma"} → ${fmtB(b.v)} · ${Math.round(b.d)} m`;req();return}
+  if(G.t==="drag"){const [E,N]=toW(x,y);st.points[G.h.p.i].mgrs=Core.tmToMgrs(E,N);req()}});
+function liveBearing(){const h=G.h,dE=live.E1-live.E0,dN=live.N1-live.N0,bt=Math.atan2(dE,dN),d=Math.hypot(dE,dN),f=UNF();
+  let zone,b;if(h.kind==="pp"){const slot=pickSlot(h.p.num),A=pts().find(p=>p.num===Math.round(num(st.pos.ppA,0)));
+      zone=(slot==="B"&&A&&A.num!==h.p.num)?A.t.zone:h.p.t.zone;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone)}
+  else{zone=h.t.zone;b=Core.tmBearingToZone(live.E0,live.N0,bt,zone);const R=st.pos.ref,g=Core.convergence(st.pos.own);
+    let c=num(st.pos.corr,0);if(R==="N"||R==="E")c+=num(st.pos.ucorr,0);c=c*2*Math.PI/f;
+    if(R==="N")b-=c;else if(R==="E")b=b-c+g;else if(R==="T")b+=g}
+  return {v:b*f/(2*Math.PI),d}}
+function pickSlot(n){const P=st.pos,a=Math.round(num(P.ppA,0)),b=Math.round(num(P.ppB,0));if(n===a)return "A";if(n===b)return "B";
+  if(!a||!P.brgA)return "A";if(!b||!P.brgB)return "B";return st.map.slot==="A"?"B":"A"}
+function end(e){if(!P.has(e.pointerId))return;const [x,y]=xy(e);P.delete(e.pointerId);if(!G)return;
+  if(G.t==="pinch"){if(P.size===0)G=null;else G={t:"none"};save();return}
+  if(G.t==="pan"){if(mode==="add"&&Math.hypot(x-G.x0,y-G.y0)<8)addPP(...toW(x,y));G=null;save();return}
+  if(G.t==="drag"){const p=st.points[G.h.p.i];msg=`PP ${p.num} siirretty: ${p.mgrs}`;G=null;save();sync();req();return}
+  if(G.t==="meas"){const b=liveBearing(),h=G.h;live=null;G=null;
+    if(b.d/res()<15){msg="Vedä pidemmälle";req();return}
+    const v=fmtB(b.v);
+    if(h.kind==="pp"){const s=pickSlot(h.p.num);st.pos.mode="pp";st.pos["pp"+s]=String(h.p.num);st.pos["brg"+s]=v;st.map.slot=s;msg=`PP${h.p.num} → ${v} (${s})`}
+    else{st.pos.mode="ta";st.pos.brg=v;st.pos.dist=String(Math.round(b.d));msg=`Oma → ${v} · ${Math.round(b.d)} m`}
+    save();sync();req()}}
+wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);
+wrap.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=xy(e);zoomAt(x,y,mv().z-e.deltaY/300)},{passive:false});
+function addPP(E,N){const used=new Set(st.points.map(p=>Math.round(num(p.num,0))));const i=st.points.findIndex(p=>!p.mgrs.trim());
+  if(i<0){msg="Kaikki 12 riviä käytössä – poista piste PP-sivulla";req();return}let n=1;while(used.has(n))n++;
+  st.points[i]={num:String(n),mgrs:Core.tmToMgrs(E,N)};msg=`PP ${n} lisätty: ${st.points[i].mgrs}`;save();sync();req()}
+function sync(){for(const k of ["own","brg","dist","ppA","brgA","ppB","brgB"])$(k).value=st.pos[k];tjUi();calcTj()}
+$("mModes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.mm;msg="";for(const x of $("mModes").children)x.classList.toggle("on",x===b);req()};
+$("mIn").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)+1);$("mOut").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)-1);
+$("mFit").onclick=()=>{const g=geom(),L=[...pts().map(p=>p.t),...(g.own?[g.own]:[]),...(g.target?[g.target]:[])];if(!L.length)return;
+  const e0=Math.min(...L.map(p=>p.E)),e1=Math.max(...L.map(p=>p.E)),n0=Math.min(...L.map(p=>p.N)),n1=Math.max(...L.map(p=>p.N));
+  mv().E=(e0+e1)/2;mv().N=(n0+n1)/2;const span=Math.max(e1-e0,(n1-n0)*W/H,500)*1.4;mv().z=Math.max(1,Math.min(14,Math.log2(R0*W/span)));save();req()};
+$("mGear").onclick=()=>{$("mSet").hidden=!$("mSet").hidden;est();store();if(!$("mSet").hidden)$("mSet").scrollIntoView({behavior:"smooth"})};
+$("mKey").value=mv().key;$("mKey").addEventListener("input",()=>{mv().key=$("mKey").value;save();for(const [,im] of imgs)im.remove();imgs.clear();req()});
+$("mDet").value=mv().det;$("mDet").onchange=()=>{mv().det=$("mDet").value;save();est()};
+function tilesFor(){const [e0,n1]=toW(0,0),[e1,n0]=toW(W,H),maxL=+mv().det,out=[];
+  for(let L=5;L<=maxL;L++){const tM=TS*R0/2**L;for(let r=Math.floor((Y0-n1)/tM);r<=Math.floor((Y0-n0)/tM);r++)for(let c=Math.floor((e0-X0)/tM);c<=Math.floor((e1-X0)/tM);c++)if(r>=0&&c>=0)out.push([L,r,c])}return out}
+function est(){if(!W)size();const n=tilesFor().length,km=((W*res())/1000).toFixed(1),km2=((H*res())/1000).toFixed(1);
+  $("mEst").textContent=`Näkyvä alue ${km} × ${km2} km: ${n} karttaruutua, noin ${Math.max(1,Math.round(n*25/1024))} Mt.`+(n>9000?" Liian suuri – zoomaa lähemmäs.":"");return n}
+async function store(){try{const c=await caches.open(TC),k=await c.keys();$("mStore").textContent=`Tallennettuna ${k.length} karttaruutua.`;
+    if(navigator.storage&&navigator.storage.estimate){const q=await navigator.storage.estimate();$("mStore").textContent+=` Käytetty ${Math.round(q.usage/1048576)} Mt.`}}catch(e){$("mStore").textContent="Tallennus ei ole käytettävissä tässä selaimessa."}}
+$("mDl").onclick=async()=>{if(!mv().key.trim()){$("mEst").textContent="Syötä ensin API-avain.";return}
+  const list=tilesFor();if(list.length>9000){est();return}dlStop=false;$("mStop").hidden=false;$("mDl").disabled=true;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  let done=0,fail=0;const c=await caches.open(TC);let idx=0;
+  async function worker(){while(idx<list.length&&!dlStop){const [L,r,cc]=list[idx++],k=HOST+path(L,r,cc);
+      try{if(!(await c.match(k))){let resp;try{resp=await fetch(url(L,r,cc),{mode:"cors"})}catch(e){resp=await fetch(url(L,r,cc),{mode:"no-cors"})}
+          if(resp.ok||resp.type==="opaque")await c.put(k,resp);else fail++}}catch(e){fail++}
+      done++;$("mBar").style.width=(100*done/list.length)+"%";$("mEst").textContent=`Tallennetaan ${done}/${list.length}${fail?` (virheitä ${fail})`:""}`}}
+  await Promise.all([1,2,3,4,5,6].map(worker));$("mStop").hidden=true;$("mDl").disabled=false;
+  $("mEst").textContent=dlStop?`Keskeytetty: ${done}/${list.length} tallennettu.`:fail?`Valmis, ${fail} ruutua epäonnistui (tarkista avain ja verkko).`:`Valmis: ${list.length} karttaruutua tallennettu.`;store()};
+$("mStop").onclick=()=>{dlStop=true};
+$("mClear").onclick=async()=>{try{await caches.delete(TC)}catch(e){}store();$("mEst").textContent="Tallennetut kartat poistettu."};
+window.addEventListener("resize",()=>{if(page==="map"){size();req()}});
+function open(){size();if(!mv().key.trim())$("mSet").hidden=false;est();req()}
+return {open,render:req}})();
+
 // ---------- ±-painikkeet (iPhonen numeronäppäimistössä ei ole miinusta) ----------
 function addPm(root){root.querySelectorAll("input[data-neg]:not([data-pm])").forEach(el=>{el.dataset.pm=1;const w=document.createElement("div");w.className="pm";
   el.parentNode.insertBefore(w,el);w.appendChild(el);const b=document.createElement("button");b.type="button";b.textContent="±";b.setAttribute("aria-label","Vaihda etumerkki");
