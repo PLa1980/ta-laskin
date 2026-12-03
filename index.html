@@ -188,18 +188,17 @@ body.mapon main{padding:0;max-width:none}
 <section id="s-pp">
   <div class="card">
     <div class="grid">
-      <label>Viite (TA-suunta)<select id="ref"><option value="KOK">Kok – kompassi, kokonaiskorjaus</option><option value="NEK">Nek – kompassi, neulaluvun korj. (Nak lasketaan)</option><option value="K">K – kartalta mitattu</option><option value="T">T – napapohjoinen</option></select></label>
+      <label>Viite (TA-suunta)<select id="ref"><option value="KOK">Kok – kompassi, kokonaiskorjaus</option><option value="K">K – kartalta mitattu</option><option value="T">T – napapohjoinen</option></select></label>
       <label>Oma korj.<input id="ucorr" data-neg inputmode="decimal" value="0"></label>
     </div>
     <div class="note" style="margin:10px 0 6px">Kartan reunatiedot (piirua)</div>
     <div class="grid">
       <label>Kok 34<input id="kok34" data-neg inputmode="decimal"></label>
-      <label>Nek<input id="nek" data-neg inputmode="decimal"></label>
       <label>Kartan vuosi<input id="kyear" inputmode="numeric"></label>
       <label>Vuotuinen muutos<input id="kann" data-neg inputmode="decimal"></label>
     </div>
     <p class="note" id="kokInfo"></p>
-    <p class="note">Kaikki koordinaatit ja suunnat ovat KP34-ruudukossa (kaistapohjoinen, vyöhyke 34). Muun vyöhykkeen MGRS muunnetaan KP34:ään. Kok koskee vain TA-laskentaa: karttasuunta = kompassisuunta + Kok 34. Arvot päivitetään vuotuisella muutoksella tähän vuoteen. Oma korj. = käsisuuntakehän henkilökohtainen virhe valitussa yksikössä, käytetään viitteillä Kok ja Nek. PP-suunnat ovat KP34-karttasuuntia, eikä niihin lisätä korjauksia.</p>
+    <p class="note">Kaikki koordinaatit ja suunnat ovat KP34-ruudukossa (kaistapohjoinen, vyöhyke 34). Muun vyöhykkeen MGRS muunnetaan KP34:ään. Kok koskee vain TA-laskentaa: karttasuunta = kompassisuunta + Kok 34. Arvot päivitetään vuotuisella muutoksella tähän vuoteen. Oma korj. = käsisuuntakehän henkilökohtainen virhe valitussa yksikössä, käytetään Kok-viitteellä. PP-suunnat ovat KP34-karttasuuntia, eikä niihin lisätä korjauksia.</p>
   </div>
   <div class="msg" id="msgPp"></div>
   <div class="card" id="ppList"></div>
@@ -257,6 +256,11 @@ body.mapon main{padding:0;max-width:none}
     <div class="row" style="margin-top:10px"><button class="btn" id="bNew">Uusi</button><button class="btn" id="bDup">Kopioi</button><button class="btn warn" id="bDel">Poista</button></div>
   </div>
   <div class="msg" id="msgP"></div>
+  <details class="card"><summary>Lapua-patruunat</summary>
+    <label>Patruuna<select id="lapSel"></select></label>
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="bLap">Luo profiili</button></div>
+    <p class="note">Luo uuden profiilin valmistajan luettelon tiedoilla (BC, paino, kaliiperi, V0). Tähtäinkorkeus, kohdistus, naksut ja rihlannousu kopioidaan nykyisestä profiilista. Luettelon V0 on mitattu valmistajan testiputkesta – kronografilla mitattu oma V0 on aina tarkempi. Luodin pituus täytetään, jos se tiedetään (.308 Scenar 185 gr). Muuten se jää tyhjäksi, eikä kiertymäkorjausta lasketa ennen kuin pituus syötetään.</p>
+  </details>
   <div class="card"><div class="grid" id="pf"></div></div>
   <details class="card"><summary>Varmuuskopio</summary>
     <p class="note">Kopioi teksti talteen tai liitä aiemmin tallennettu teksti ja paina Palauta. MML API-avain ei tule varmuuskopioon, vaan nykyinen avain säilyy palautuksessa.</p>
@@ -446,7 +450,7 @@ if(typeof module!=="undefined")module.exports=Core;
 </script>
 <script>
 {
-const VERSION="web 1.8";
+const VERSION="web 2.1";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
@@ -454,9 +458,9 @@ const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
 // ---------- tila ----------
 const KEY="ta-laskin-v1";let st,storeOk=true;
 function fresh(){return {profiles:[Core.defaultProfile()],cur:0,shot:{amet:"300",ws:"0",wd:"3",ang:"0",tc:"15",ph:"1013",rh:"50"},
-  card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"KOK",corr:"0",ucorr:"0",kok34:"89",nek:"123",kyear:"2015",kann:"2.8"},
+  card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"KOK",corr:"0",ucorr:"0",kok34:"89",kyear:"2015",kann:"2.8"},
   points:Array.from({length:20},()=>({num:"",mgrs:""})),night:false,tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"}}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();if(s.pos){const q=s.pos;if((q.kok34===undefined||q.kok34==='66')&&(q.nek===undefined||q.nek==='99')&&(q.kyear===undefined||q.kyear==='2006')&&(q.kann===undefined||q.kann==='1.8')){q.kok34='89';q.nek='123';q.kyear='2015';q.kann='2.8'}const r=s.pos.ref;if(r==='N')s.pos.ref='KOK';else if(r==='E')s.pos.ref='NEK';else if(r==='K'&&(s.pos.corr||'0')==='0'&&!s.pos.kok35)s.pos.ref='KOK'}if(Array.isArray(s.points))while(s.points.length<20)s.points.push({num:"",mgrs:""});return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();if(s.pos){const q=s.pos;if((q.kok34===undefined||q.kok34==='66')&&(q.nek===undefined||q.nek==='99')&&(q.kyear===undefined||q.kyear==='2006')&&(q.kann===undefined||q.kann==='1.8')){q.kok34='89';q.nek='123';q.kyear='2015';q.kann='2.8'}if(q.ref==='NEK'||q.ref==='E')q.ref='KOK';const r=s.pos.ref;if(r==='N')s.pos.ref='KOK';else if(r==='E')s.pos.ref='NEK';else if(r==='K'&&(s.pos.corr||'0')==='0'&&!s.pos.kok35)s.pos.ref='KOK'}if(Array.isArray(s.points))while(s.points.length<20)s.points.push({num:"",mgrs:""});return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false}}
 st=load();
 // ---------- navigointi ----------
@@ -470,15 +474,15 @@ function sub(){$("sub").textContent=(st.profiles[st.cur]||{}).name||""}
 // ---------- profiilit ----------
 const PF=[["name","Nimi","text"],["drag_model","Malli","sel",["G7","G1"]],["bc","BC"],["bullet_weight_g","Paino (g)"],["muzzle_velocity","V0 (m/s)"],
  ["sight_height_mm","Tähtäinkork. (mm)"],["zero_range_m","Kohdistus (m)"],["click_unit","Naksuyksikkö","sel",["mrad","moa"]],["click_value","Naksu"],
- ["caliber_mm","Kaliiperi (mm)"],["bullet_length_mm","Luodin pituus (mm)"],["twist_mm","Rihlannousu (mm)"],["zero_temp_c","Kohdistuslämpö (°C)"],["zero_pressure_hpa","Kohdistuspaine (hPa)"]];
+ ["caliber_mm","Kaliiperi (mm)"],["bullet_length_mm","Luodin pituus (mm)"],["twist_mm","Rihlannousu (1:x tuumaa)"],["zero_temp_c","Kohdistuslämpö (°C)"],["zero_pressure_hpa","Kohdistuspaine (hPa)"]];
 function renderProfSel(){const o=st.profiles.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("");
   for(const id of ["profSel","profSel2"]){$(id).innerHTML=o;$(id).value=st.cur}sub()}
 function renderProf(){const p=st.profiles[st.cur];
   $("pf").innerHTML=PF.map(([k,l,t,opts])=>t==="sel"?`<label>${l}<select data-k="${k}">${opts.map(o=>`<option${p[k]===o?" selected":""}>${o}</option>`).join("")}</select></label>`
-   :`<label>${l}<input data-k="${k}" ${k==="zero_temp_c"?"data-neg ":""}${t==="text"?'autocomplete="off"':'inputmode="decimal"'} value="${esc(t==="text"?p[k]:String(p[k]??"").replace(".",","))}"></label>`).join("");
+   :`<label>${l}<input data-k="${k}" ${k==="zero_temp_c"?"data-neg ":""}${t==="text"?'autocomplete="off"':'inputmode="decimal"'} value="${esc(t==="text"?p[k]:k==="twist_mm"?(p[k]>0?String(+(p[k]/25.4).toFixed(2)).replace(".",","):""):String(p[k]??"").replace(".",","))}"></label>`).join("");
   $("msgP").textContent="";$("msgP").className="msg"}
 $("pf").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const p=st.profiles[st.cur];
-  p[k]=(k==="name"||k==="drag_model"||k==="click_unit")?e.target.value:num(e.target.value,null);
+  p[k]=(k==="name"||k==="drag_model"||k==="click_unit")?e.target.value:num(e.target.value,null);if(k==="twist_mm"&&p[k]!=null)p[k]=p[k]*25.4;
   const err=Core.validate(p);$("msgP").textContent=err||"Tallennettu";$("msgP").className="msg"+(err?" err":"");
   e.target.classList.toggle("bad",!!err&&k!=="name");save();if(k==="name"){renderProfSel();}calcTa()});
 for(const id of ["profSel","profSel2"])$(id).addEventListener("change",e=>{st.cur=+e.target.value;save();renderProfSel();renderProf();calcTa()});
@@ -488,6 +492,37 @@ let delArm=0;$("bDel").onclick=()=>{const now=Date.now();
   if(now-delArm>3000){delArm=now;$("bDel").textContent="Vahvista";setTimeout(()=>{$("bDel").textContent="Poista"},3000);return}
   delArm=0;$("bDel").textContent="Poista";st.profiles.splice(st.cur,1);if(!st.profiles.length)st.profiles.push(Core.defaultProfile());
   st.cur=Math.min(st.cur,st.profiles.length-1);save();renderProfSel();renderProf();calcTa()};
+// ---------- Lapua-esiasetukset (Lapua Catalog 2023, tuotesivut) ----------
+// [patruuna, luoti, koodi, g, gr, V0 m/s, malli, BC, kaliiperi mm]
+const LAPUA=[
+[".222 Rem","FMJ","S569",3.6,55,910,"G1",.230,5.69],[".222 Rem","SP","E539",3.6,55,880,"G1",.185,5.69],[".222 Rem","Naturalis","N566",3.2,50,965,"G1",.197,5.69],
+[".223 Rem","FMJ","S569",3.6,55,955,"G1",.255,5.69],[".223 Rem","Naturalis","N566",3.2,50,1015,"G1",.197,5.69],[".223 Rem","Scenar-L","GB544",4.5,69,830,"G7",.171,5.69],
+[".243 Win","Naturalis","N509",5.8,90,910,"G1",.230,6.17],
+["6mm BR Norma","Scenar-L","GB543",5.8,90,900,"G7",.216,6.17],["6mm BR Norma","Scenar-L","GB542",6.8,105,815,"G7",.236,6.17],
+["6,5x47 Lapua","Scenar-L","GB547",7.8,120,845,"G7",.246,6.71],["6,5x47 Lapua","Scenar","GB489",8.0,123,850,"G7",.263,6.71],["6,5x47 Lapua","Scenar-L","GB546",8.8,136,800,"G7",.274,6.71],["6,5x47 Lapua","Scenar","GB458",9.0,139,820,"G7",.290,6.71],["6,5x47 Lapua","Naturalis","N563",9.1,140,807,"G7",.236,6.71],
+["6,5 Creedmoor","Scenar","GB489",8.0,123,850,"G7",.263,6.71],["6,5 Creedmoor","Scenar-L","GB546",8.8,136,835,"G7",.274,6.71],["6,5 Creedmoor","Naturalis","N563",9.1,140,815,"G7",.236,6.71],["6,5 Creedmoor","Mega","E471",10.1,156,780,"G1",.377,6.71],
+[".260 Rem","Scenar-L","GB546",8.8,136,814,"G7",.274,6.71],
+["6,5x55 SE","FMJ","S341",6.5,100,830,"G1",.250,6.71],["6,5x55 SE","Scenar","GB504",6.5,100,800,"G7",.212,6.71],["6,5x55 SE","Scenar","GB464",7.0,108,900,"G7",.231,6.71],["6,5x55 SE","Scenar-L","GB547",7.8,120,830,"G7",.246,6.71],["6,5x55 SE","Scenar-L (nopea)","GB547",7.8,120,920,"G7",.246,6.71],["6,5x55 SE","Scenar","GB489",8.0,123,830,"G7",.263,6.71],["6,5x55 SE","Scenar (nopea)","GB489",8.0,123,920,"G7",.263,6.71],["6,5x55 SE","Scenar-L","GB546",8.8,136,815,"G7",.274,6.71],["6,5x55 SE","Scenar","GB458",9.0,139,800,"G7",.290,6.71],["6,5x55 SE","Naturalis","N563",9.1,140,800,"G7",.236,6.71],["6,5x55 SE","Mega","E471",10.1,156,780,"G1",.377,6.71],
+["7x64","Naturalis","N564",10.1,156,840,"G1",.280,7.21],["7x65R","Naturalis","N564",10.1,156,840,"G1",.280,7.21],
+[".308 Win","FMJ","S374",8.0,123,895,"G1",.270,7.82],[".308 Win","Mega","E469",9.7,150,850,"G1",.330,7.82],[".308 Win","Scenar-L","GB552",10.0,155,860,"G7",.230,7.82],[".308 Win","Scenar","GB422",10.85,167,820,"G7",.223,7.82],[".308 Win","Lock Base","B476",11.0,170,840,"G7",.249,7.82],[".308 Win","Lock Base Semi-Auto","B476",11.0,170,744,"G7",.249,7.82],[".308 Win","Naturalis","N558",11.0,170,800,"G7",.177,7.82],[".308 Win","Scenar-L","GB550",11.3,175,793,"G7",.247,7.82],[".308 Win","Scenar","GB432",12.0,185,755,"G7",.242,7.82,33.4],[".308 Win","Mega","E415",12.0,185,765,"G1",.319,7.82],[".308 Win","FMJBT D46","D46",12.0,185,760,"G7",.254,7.82],[".308 Win","FMJBT Subsonic","B416",13.0,200,325,"G7",.235,7.82],
+[".30-06","FMJ","S374",8.0,123,895,"G1",.270,7.82],[".30-06","Naturalis","N558",11.0,170,830,"G7",.177,7.82],[".30-06","Mega","E415",12.0,185,800,"G1",.319,7.82],[".30-06","Mega","E401",13.0,200,775,"G1",.344,7.82],
+[".300 Win Mag","Naturalis","N558",11.0,170,902,"G7",.177,7.82],[".300 Win Mag","Mega","E415",12.0,185,830,"G1",.319,7.82],[".300 Win Mag","Scenar","GB432",12.0,185,900,"G7",.242,7.82,33.4],
+["8x57 IS","Open Tip","G573",7.8,120,940,"G1",.248,8.22],["8x57 IS","Naturalis","N559",11.7,180,820,"G7",.179,8.22],["8x57 IRS","Naturalis","N559",11.7,180,800,"G7",.179,8.22],
+[".338 Lapua Mag","Scenar","GB488",16.2,250,905,"G7",.322,8.61],[".338 Lapua Mag","Lock Base","B408",16.2,250,900,"G7",.310,8.61],[".338 Lapua Mag","Scenar","GB528",19.4,300,820,"G7",.368,8.61],[".338 Lapua Mag","Naturalis","N508",15.0,231,920,"G1",.373,8.61],
+["9,3x62","Open Tip","G574",12.0,185,845,"G1",.283,9.30],["9,3x62","Naturalis","N560",16.2,250,740,"G7",.215,9.30],["9,3x62","Mega","E433",18.5,285,690,"G1",.339,9.30]];
+function renderLapua(){let h='<option value="">– valitse patruuna –</option>',g="";
+  LAPUA.forEach((r,i)=>{if(r[0]!==g){if(g)h+="</optgroup>";g=r[0];h+=`<optgroup label="${esc(g)}">`}
+    h+=`<option value="${i}">${esc(r[1])} ${r[4]} gr · ${r[5]} m/s · ${r[6]} ${r[7].toFixed(3).replace("0.","0,")}</option>`});
+  $("lapSel").innerHTML=h+"</optgroup>"}
+$("bLap").onclick=()=>{const i=$("lapSel").value;if(i===""){$("msgP").textContent="Valitse ensin patruuna";$("msgP").className="msg err";return}
+  if(st.profiles.length>=20){$("msgP").textContent="Profiileja on jo 20 – poista jokin ensin";$("msgP").className="msg err";return}
+  const [c,b,code,g,gr,v0,m,bc,cal,len]=LAPUA[+i],base=st.profiles[st.cur]||Core.defaultProfile();
+  const p={...Core.defaultProfile(),sight_height_mm:base.sight_height_mm,zero_range_m:base.zero_range_m,click_unit:base.click_unit,click_value:base.click_value,
+    twist_mm:base.twist_mm,twist_right:base.twist_right,zero_temp_c:base.zero_temp_c,zero_pressure_hpa:base.zero_pressure_hpa,zero_humidity_pct:base.zero_humidity_pct,
+    name:`${c} ${b.replace(" (nopea)","")} ${gr}`,drag_model:m,bc,bullet_weight_g:g,muzzle_velocity:v0,caliber_mm:cal,bullet_length_mm:len||null};
+  st.profiles.push(p);st.cur=st.profiles.length-1;save();renderProfSel();renderProf();calcTa();$("lapSel").value="";
+  $("msgP").textContent=`Luotu: ${p.name} (${code}). V0 on valmistajan arvo – tarkista omalla aseella.`;$("msgP").className="msg"};
+renderLapua();
 // ---------- tuliasema ----------
 const SH=["amet","ws","wd","ang","tc","ph","rh"];
 for(const k of SH){$(k).value=st.shot[k];$(k).addEventListener("input",()=>{st.shot[k]=$(k).value;save();calcTa()})}
@@ -534,11 +569,10 @@ function kokNow(w){const P=st.pos,a=num(P.kann,0)*(decYear()-num(P.kyear,2006));
 const Z=mg=>{try{return Core.to34(mg)}catch(e){return mg}};
 function taCorr(){const P=st.pos,f=Core.UNITS[P.unit]/6000,u=num(P.ucorr,0);
   if(P.ref==="KOK")return {ref:"N",c:kokNow("34")*f+u,label:"Kok 34"};
-  if(P.ref==="NEK")return {ref:"E",c:kokNow("nek")*f+u,label:"Nek + Nak"};
-  return {ref:P.ref,c:0,label:P.ref==="T"?"napapohjoinen":"kartta"}}
+    return {ref:P.ref,c:0,label:P.ref==="T"?"napapohjoinen":"kartta"}}
 const sgn=(x,d)=>(x>=0?"+":"−")+fi(Math.abs(x),d);
 function kokInfo(){const Y=Math.floor(decYear()),m=6400/6000;
-  $("kokInfo").textContent=`Vuonna ${Y}: Kok 34 ${sgn(kokNow("34"),0)} piirua (${sgn(kokNow("34")*m,0)} mil) · Nek ${sgn(kokNow("nek"),0)} (${sgn(kokNow("nek")*m,0)} mil)`}
+  $("kokInfo").textContent=`Vuonna ${Y}: Kok 34 ${sgn(kokNow("34"),0)} piirua (${sgn(kokNow("34")*m,0)} mil)`}
 function tjUi(){setSeg("tjMode","m",st.pos.mode);setSeg("unitSeg","u",st.pos.unit);$("tjTa").hidden=st.pos.mode!=="ta";$("tjPp").hidden=st.pos.mode!=="pp";
   const T=taCorr();$("refNote").textContent=`Korjaus: ${T.label}${T.ref==="N"||T.ref==="E"?` ${sgn(T.c,0)} ${UN[st.pos.unit]}${num(st.pos.ucorr,0)?" (sis. oman korj.)":""}`:""} – asetukset PP-sivulla.`;if($("kokInfo"))kokInfo()}
 function findPt(n){const p=st.points.find(p=>pid(p.num)===n&&p.mgrs.trim());return p?p.mgrs:null}
@@ -559,7 +593,7 @@ function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textConten
   }catch(e){out("–",[]);m.textContent=String(e);m.className="msg err"}}
 $("bCopy").onclick=async()=>{if(!lastMgrs)return;try{await navigator.clipboard.writeText(lastMgrs);$("msgTj").textContent="Kopioitu: "+lastMgrs}catch(e){$("msgTj").textContent="Kopiointi ei onnistunut"}};
 // ---------- PP ----------
-const PPS=["ref","ucorr","kok34","nek","kyear","kann"];for(const k of PPS){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi();calcTj()})}
+const PPS=["ref","ucorr","kok34","kyear","kann"];for(const k of PPS){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi();calcTj()})}
 function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6" placeholder="tunnus" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
 function checkPts(){const used={},errs=[];document.querySelectorAll("#ppList input").forEach(el=>el.classList.remove("bad"));
   st.points.forEach((p,i)=>{if(!p.mgrs.trim())return;const n=pid(p.num),row=document.querySelectorAll("#ppList .pp")[i];
