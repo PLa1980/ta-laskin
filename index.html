@@ -450,7 +450,7 @@ if(typeof module!=="undefined")module.exports=Core;
 </script>
 <script>
 {
-const VERSION="web 2.1";
+const VERSION="web 2.2";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
@@ -504,7 +504,7 @@ const LAPUA=[
 [".260 Rem","Scenar-L","GB546",8.8,136,814,"G7",.274,6.71],
 ["6,5x55 SE","FMJ","S341",6.5,100,830,"G1",.250,6.71],["6,5x55 SE","Scenar","GB504",6.5,100,800,"G7",.212,6.71],["6,5x55 SE","Scenar","GB464",7.0,108,900,"G7",.231,6.71],["6,5x55 SE","Scenar-L","GB547",7.8,120,830,"G7",.246,6.71],["6,5x55 SE","Scenar-L (nopea)","GB547",7.8,120,920,"G7",.246,6.71],["6,5x55 SE","Scenar","GB489",8.0,123,830,"G7",.263,6.71],["6,5x55 SE","Scenar (nopea)","GB489",8.0,123,920,"G7",.263,6.71],["6,5x55 SE","Scenar-L","GB546",8.8,136,815,"G7",.274,6.71],["6,5x55 SE","Scenar","GB458",9.0,139,800,"G7",.290,6.71],["6,5x55 SE","Naturalis","N563",9.1,140,800,"G7",.236,6.71],["6,5x55 SE","Mega","E471",10.1,156,780,"G1",.377,6.71],
 ["7x64","Naturalis","N564",10.1,156,840,"G1",.280,7.21],["7x65R","Naturalis","N564",10.1,156,840,"G1",.280,7.21],
-[".308 Win","FMJ","S374",8.0,123,895,"G1",.270,7.82],[".308 Win","Mega","E469",9.7,150,850,"G1",.330,7.82],[".308 Win","Scenar-L","GB552",10.0,155,860,"G7",.230,7.82],[".308 Win","Scenar","GB422",10.85,167,820,"G7",.223,7.82],[".308 Win","Lock Base","B476",11.0,170,840,"G7",.249,7.82],[".308 Win","Lock Base Semi-Auto","B476",11.0,170,744,"G7",.249,7.82],[".308 Win","Naturalis","N558",11.0,170,800,"G7",.177,7.82],[".308 Win","Scenar-L","GB550",11.3,175,793,"G7",.247,7.82],[".308 Win","Scenar","GB432",12.0,185,755,"G7",.242,7.82,33.4],[".308 Win","Mega","E415",12.0,185,765,"G1",.319,7.82],[".308 Win","FMJBT D46","D46",12.0,185,760,"G7",.254,7.82],[".308 Win","FMJBT Subsonic","B416",13.0,200,325,"G7",.235,7.82],
+[".308 Win","FMJ","S374",8.0,123,895,"G1",.270,7.82],[".308 Win","Mega","E469",9.7,150,850,"G1",.330,7.82],[".308 Win","TRX","N585",9.7,150,843,"G7",.190,7.82],[".308 Win","Scenar-L","GB552",10.0,155,860,"G7",.230,7.82],[".308 Win","Scenar","GB422",10.85,167,820,"G7",.223,7.82],[".308 Win","AP555","AP555",10.8,167,855,"G7",.218,7.82],[".308 Win","Lock Base","B476",11.0,170,840,"G7",.249,7.82],[".308 Win","Lock Base Semi-Auto (V0 16″ piipusta)","B476",11.0,170,744,"G7",.249,7.82],[".308 Win","Naturalis","N558",11.0,170,800,"G7",.177,7.82],[".308 Win","Scenar-L","GB550",11.3,175,793,"G7",.247,7.82],[".308 Win","Scenar","GB432",12.0,185,755,"G7",.242,7.82,33.4],[".308 Win","Mega","E415",12.0,185,765,"G1",.319,7.82],[".308 Win","FMJBT D46","D46",12.0,185,760,"G7",.254,7.82],[".308 Win","FMJBT Subsonic","B416",13.0,200,325,"G7",.235,7.82],
 [".30-06","FMJ","S374",8.0,123,895,"G1",.270,7.82],[".30-06","Naturalis","N558",11.0,170,830,"G7",.177,7.82],[".30-06","Mega","E415",12.0,185,800,"G1",.319,7.82],[".30-06","Mega","E401",13.0,200,775,"G1",.344,7.82],
 [".300 Win Mag","Naturalis","N558",11.0,170,902,"G7",.177,7.82],[".300 Win Mag","Mega","E415",12.0,185,830,"G1",.319,7.82],[".300 Win Mag","Scenar","GB432",12.0,185,900,"G7",.242,7.82,33.4],
 ["8x57 IS","Open Tip","G573",7.8,120,940,"G1",.248,8.22],["8x57 IS","Naturalis","N559",11.7,180,820,"G7",.179,8.22],["8x57 IRS","Naturalis","N559",11.7,180,800,"G7",.179,8.22],
@@ -519,7 +519,7 @@ $("bLap").onclick=()=>{const i=$("lapSel").value;if(i===""){$("msgP").textConten
   const [c,b,code,g,gr,v0,m,bc,cal,len]=LAPUA[+i],base=st.profiles[st.cur]||Core.defaultProfile();
   const p={...Core.defaultProfile(),sight_height_mm:base.sight_height_mm,zero_range_m:base.zero_range_m,click_unit:base.click_unit,click_value:base.click_value,
     twist_mm:base.twist_mm,twist_right:base.twist_right,zero_temp_c:base.zero_temp_c,zero_pressure_hpa:base.zero_pressure_hpa,zero_humidity_pct:base.zero_humidity_pct,
-    name:`${c} ${b.replace(" (nopea)","")} ${gr}`,drag_model:m,bc,bullet_weight_g:g,muzzle_velocity:v0,caliber_mm:cal,bullet_length_mm:len||null};
+    name:`${c} ${b.replace(/ \(.*\)/,"")} ${gr}`,drag_model:m,bc,bullet_weight_g:g,muzzle_velocity:v0,caliber_mm:cal,bullet_length_mm:len||null};
   st.profiles.push(p);st.cur=st.profiles.length-1;save();renderProfSel();renderProf();calcTa();$("lapSel").value="";
   $("msgP").textContent=`Luotu: ${p.name} (${code}). V0 on valmistajan arvo – tarkista omalla aseella.`;$("msgP").className="msg"};
 renderLapua();
