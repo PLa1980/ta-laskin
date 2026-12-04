@@ -523,7 +523,7 @@ if(typeof module!=="undefined")module.exports=Core;
 </script>
 <script>
 {
-const VERSION="web 2.5";
+const VERSION="web 2.6";
 const $=id=>document.getElementById(id);
 // kenttä kiinni ennen kuin kenttien arvoja kirjoitetaan ohjelmasta tai sivu vaihtuu (avoin kenttä voi olla tyhjennettynä, ks. Ui)
 const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();Ui.settle()};
@@ -819,6 +819,10 @@ function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.roun
         const t=(6-x1)/(x2-x1),ly=y1+(y2-y1)*t;if(ly>76&&ly<H-70)o+=`<text x="6" y="${ly-2}" font-size="11" font-weight="700" fill="${GC}" font-family="-apple-system,sans-serif">${lab(n)}</text>`}}}catch(e){}
   for(const [a,b,c,d] of g.rays){const [x1,y1]=toS(a,b),[x2,y2]=toS(c,d);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="5" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HOT}" stroke-width="2.5"/>`}
   if(live){const [x1,y1]=toS(live.E0,live.N0),[x2,y2]=toS(live.E1,live.N1);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="6" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="3" stroke-dasharray="8 5"/>`}
+  // keskipiste: pieni kiinteä piste kartan keskellä näyttää paikan, jonka koordinaatti lukee vasemman alakulman tekstissä.
+  // Ei käytä GPS:ää eikä verkkoa. Piirretään ennen merkkejä, jotta PP:n numero tai kulmapisteen kahva ei peity sen alle.
+  // Musta piste, vaalea kehä (yötilassa punainen) ja ohut musta reuna: erottuu sekä vaalealta että tummalta pohjalta eikä sekoitu kartan omiin merkkeihin.
+  o+=`<circle class="ctr" cx="${W/2}" cy="${H/2}" r="5.75" fill="${NI?HOT:"#fff"}" stroke="#000"/><circle class="ctr" cx="${W/2}" cy="${H/2}" r="3" fill="#000"/>`;
   for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);{const L=p.num.length,rr=L<=2?13:L<=3?16:20,fs=L<=3?13:11;o+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${BG}" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${esc(p.num)}</text>`}}
   if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="${BG}" stroke="${OWN}" stroke-width="2.5"/>`}
   if(g.target){const [x,y]=toS(g.target.E,g.target.N);o+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${HOT}" stroke-width="3"/><path d="M${x-18} ${y}H${x+18}M${x} ${y-18}V${y+18}" stroke="${HOT}" stroke-width="2.5"/>`}
