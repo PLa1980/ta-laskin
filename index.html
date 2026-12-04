@@ -18,18 +18,18 @@
    PICTURE: iso tulosnäyttö (KORK/SIVU tai MGRS) syötteiden yläpuolella
    COLOUR: tumma oliivi #14190f, kortti #1f2719, keltavihreä #c8d96a, merkkioranssi #e0533a; YÖ = punainen mustalla
    TYPE: järjestelmäfontti, taulukkoluvut tabular-nums; LAYOUT: yksi sarake, alapalkki, 44 px kohteet */
-:root{--bg:#14190f;--card:#1f2719;--line:#33402a;--ink:#e8eedd;--mut:#9aa88c;--acc:#c8d96a;--hot:#e0533a;--inp:#0f130c;color-scheme:dark}
+:root{--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;--bg:#14190f;--card:#1f2719;--line:#33402a;--ink:#e8eedd;--mut:#9aa88c;--acc:#c8d96a;--hot:#e0533a;--inp:#0f130c;color-scheme:dark}
 body.night{--bg:#000;--card:#0b0000;--line:#3a0606;--ink:#ff3b2f;--mut:#a3241c;--acc:#ff3b2f;--hot:#ff3b2f;--inp:#000}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-touch-callout:none}
 button,.hold,#lock{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;
+body{font:16px/1.4 var(--ff);font-variant-numeric:tabular-nums;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(74px + env(safe-area-inset-bottom)) env(safe-area-inset-left);overflow-x:clip;-webkit-user-select:none;user-select:none}
 input,select,textarea{-webkit-user-select:text;user-select:text}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
 header h1{font-size:20px;margin:0;flex:1;letter-spacing:.02em}
 header .sub{font-size:13px;color:var(--mut);display:block;font-weight:400;letter-spacing:0}
-.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 13px/1 inherit}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 13px/1 var(--ff)}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 main{padding:12px 14px;max-width:720px;margin:0 auto}
 section{display:none}section.on{display:block}
@@ -38,15 +38,15 @@ section{display:none}section.on{display:block}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 label{display:block;font-size:13px;color:var(--mut)}
 label input,label select{margin-top:3px}
-input,select,textarea{width:100%;font:17px/1.2 inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:44px}
+input,select,textarea{width:100%;font:17px/1.2 var(--ff);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:44px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0}
 input.bad{border-color:var(--hot)}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em}
-.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px inherit;padding:0 14px;width:100%}
+.btn{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px var(--ff);padding:0 14px;width:100%}
 .btn.pri{background:var(--acc);color:#14190f;border-color:var(--acc)}
 body.night .btn.pri{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
 .btn.warn{border-color:var(--hot);color:var(--hot)}
-.pm{display:flex;gap:6px;margin-top:3px}.pm input{margin-top:0}.pm button{flex:none;width:44px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px inherit}
+.pm{display:flex;gap:6px;margin-top:3px}.pm input{margin-top:0}.pm button{flex:none;width:44px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px var(--ff)}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .dial{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
@@ -61,7 +61,7 @@ body.night .btn.pri{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
 .res{font-size:clamp(19px,6.2vw,34px);font-weight:700;color:var(--acc);text-align:center;padding:6px 0;white-space:nowrap;overflow-x:auto}
 .facts .w{grid-column:1/-1}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
-.seg button{min-height:44px;border:0;background:var(--card);color:var(--mut);font:600 15px inherit}
+.seg button{min-height:44px;border:0;background:var(--card);color:var(--mut);font:600 15px var(--ff)}
 .seg button.on{background:var(--acc);color:#14190f}
 body.night .seg button.on{background:#3a0000;color:#ff3b2f}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -73,7 +73,7 @@ td:first-child{text-align:left}
 .tk td.out{white-space:nowrap;color:var(--acc);font-weight:600}
 .pp{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-bottom:8px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(7,1fr);background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 10.5px inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button{min-height:58px;border:0;background:none;color:var(--mut);font:600 10.5px var(--ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav button{white-space:nowrap}nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav button.on{color:var(--acc)}
 #lock{position:fixed;inset:0;z-index:20;background:#000;display:none;place-items:center;touch-action:none}
@@ -90,10 +90,11 @@ textarea{min-height:120px;font-size:13px}
 #mapWrap{position:relative;overflow:hidden;background:#262b22;touch-action:none;height:60vh;-webkit-user-select:none;user-select:none}
 #tiles{position:absolute;inset:0}#tiles img{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mt{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:space-between;pointer-events:none}
+.mt{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;pointer-events:none}
 .mt .grp{display:flex;gap:6px;pointer-events:auto}
+#mArea{flex-basis:100%}#mArea[hidden]{display:none}
 .mz{position:absolute;right:8px;top:40%;display:flex;flex-direction:column;gap:6px}.mz .mb{font-size:22px}
-.mb{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(20,25,15,.9);color:var(--ink);font:600 14px inherit}
+.mb{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(20,25,15,.9);color:var(--ink);font:600 14px var(--ff)}
 .mb.on{background:var(--acc);color:#14190f;border-color:var(--acc)}
 body.night .mb{background:rgba(0,0,0,.9)}body.night .mb.on{background:#3a0000;color:#ff3b2f}
 #mInfo{position:absolute;left:8px;right:8px;bottom:24px;background:rgba(20,25,15,.93);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35}
@@ -112,6 +113,56 @@ body.mapon main{padding:0;max-width:none}
 .tri .f.calc input{color:var(--acc);border-color:var(--acc)}
 .tri .ft{left:27%;top:14%}.tri .fl{left:2%;bottom:4%}.tri .fr{right:2%;bottom:4%}
 .tri .op{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font-size:28px;color:var(--mut)}
+/* YÖTILAN VIIMEISTELY: kartan mittakaava- ja tekijäteksti, kartan tausta ja tekstin valintaväri eivät saa loistaa vaaleina */
+body.night .attr,body.night #scale{color:#ff3b2f;background:rgba(0,0,0,.8)}
+body.night #mapWrap{background:#0a0000}
+body.night ::selection{background:#5c0a06;color:#ff8a80}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.6}
+/* OMA NÄPPÄIMISTÖ JA VALINTALISTA: puhelimen omia ei voi värittää verkkosivulta, joten yötilassa (tai asetuksen mukaan aina)
+   näytetään nämä. Värit tulevat teemamuuttujista, eli yötilassa punainen mustalla. Logiikka: Ui-moduuli skriptin lopussa. */
+body.cui label{cursor:pointer;touch-action:manipulation}
+body.cui label select{pointer-events:none}
+body.kbon{padding-bottom:calc(var(--kbh,300px) + 16px)}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:10;display:none;background:var(--bg);border-top:1px solid var(--line);padding:0 4px calc(6px + env(safe-area-inset-bottom));touch-action:none}
+#kb.on{display:block}
+.kt,.kr{display:flex;gap:4px;max-width:720px;margin:0 auto 4px}
+.kt{align-items:center;min-height:44px;padding:4px 2px 0 6px}
+.kt span{flex:1;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt #kbOld{flex:none;margin:0 4px;color:var(--ink);font-weight:600}
+.kt #kbOld:empty{display:none}
+#kb button{flex:1 1 0;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 19px/1 var(--ff)}
+#kb.num .kr button{min-height:54px;font-size:25px}
+#kb button.fn{font-size:15px;color:var(--mut)}
+#kb.num .kr button.fn{font-size:22px}
+#kb .kt button{flex:none;min-height:36px;padding:0 16px;font-size:15px}
+#kb button.go,#kb button.lit{background:var(--acc);color:#14190f;border-color:var(--acc)}
+body.night #kb button.go,body.night #kb button.lit{background:#3a0000;color:#ff3b2f;border-color:#ff3b2f}
+#kb button.dn{background:var(--line)}
+#kb button.go.dn{opacity:.7}
+body.night #kb button.go.dn{background:#6a0000;opacity:1}
+#kb button.off{opacity:.22}
+#kb svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#sh{position:fixed;inset:0;z-index:12;display:none}
+#sh.on{display:block}
+.shb{position:absolute;inset:0;background:rgba(0,0,0,.62);touch-action:none}
+.shp{position:absolute;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;max-height:82%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.shh{flex:none;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}
+.shh span{flex:1;font-weight:700}
+.shh button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--ff)}
+.shg{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.shg::-webkit-scrollbar{display:none}
+.shg:empty{display:none}
+.shg button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 13px var(--ff);white-space:nowrap}
+.shl{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 8px 8px}
+.shl .gh{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:12px 6px 6px;border-bottom:1px solid var(--line)}
+.shl button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:16px/1.25 var(--ff);font-variant-numeric:tabular-nums;text-align:left}
+.shl button span{flex:1}
+.shl button.on{color:var(--acc);font-weight:700}
+.shl button.on::after{content:"✓";flex:none}
+.shl button:active{background:var(--card)}
+/* PÄIVITYSILMOITUS: näkyy alapalkin yläpuolella, kun uusi versio on latautunut taustalla */
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;width:calc(100% - 16px);max-width:704px}
+#upd[hidden]{display:none}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -143,7 +194,7 @@ body.mapon main{padding:0;max-width:none}
       <label>Profiili<select id="profSel"></select></label>
     </div>
   </div>
-  <p class="note">Tulos päivittyy, kun muutat arvoa. Tuulen suunta kellotauluna: 12 vastatuuli, 3 oikealta, 9 vasemmalta, 6 myötätuuli.</p>
+  <p class="note">Lukukenttä avautuu tyhjänä: kirjoita uusi arvo suoraan. Jos et kirjoita mitään, entinen arvo (näkyy himmeänä) jää voimaan. Tulos päivittyy, kun muutat arvoa. Tuulen suunta kellotauluna: 12 vastatuuli, 3 oikealta, 9 vasemmalta, 6 myötätuuli.</p>
 </section>
 
 <!-- TA-KORTTI -->
@@ -166,17 +217,17 @@ body.mapon main{padding:0;max-width:none}
     <div id="tjTa">
       <label>Oma sijainti (MGRS)<input id="own" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="35V LG 85700 72126"></label>
       <div class="grid" style="margin-top:10px">
-        <label>Suunta<input id="brg" inputmode="decimal" placeholder="1350"></label>
+        <label>Suunta<input id="brg" data-dash inputmode="decimal" placeholder="1350"></label>
         <label>Etäisyys (m)<input id="dist" inputmode="decimal"></label>
       </div>
       <p class="note" id="refNote"></p>
     </div>
     <div id="tjPp" hidden>
       <div class="grid">
-        <label>PP A (tunnus)<input id="ppA" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
-        <label>Suunta A<input id="brgA" inputmode="decimal" placeholder="1000"></label>
-        <label>PP B (tunnus)<input id="ppB" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
-        <label>Suunta B<input id="brgB" inputmode="decimal" placeholder="5581"></label>
+        <label>PP A (tunnus)<input id="ppA" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
+        <label>Suunta A<input id="brgA" data-dash inputmode="decimal" placeholder="1000"></label>
+        <label>PP B (tunnus)<input id="ppB" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6"></label>
+        <label>Suunta B<input id="brgB" data-dash inputmode="decimal" placeholder="5581"></label>
       </div>
       <p class="note">PP-suunnat ovat karttasuuntia (astemitalla kartalta), joten korjauksia ei käytetä.</p>
     </div>
@@ -230,14 +281,15 @@ body.mapon main{padding:0;max-width:none}
   <div id="mapWrap">
     <div id="tiles"></div><svg id="ov"></svg>
     <div class="mt">
-      <div class="grp" id="mModes"><button class="mb on" data-mm="pan">Siirrä</button><button class="mb" data-mm="add">+PP</button><button class="mb" data-mm="meas">Mittaa</button></div>
+      <div class="grp" id="mModes"><button class="mb on" data-mm="pan">Siirrä</button><button class="mb" data-mm="add">+PP</button><button class="mb" data-mm="meas">Mittaa</button><button class="mb" data-mm="area">Alue</button></div>
       <div class="grp"><button class="mb" id="mFit" aria-label="Näytä pisteet">⌖</button><button class="mb" id="mGear" aria-label="Kartta-asetukset">⚙</button></div>
+      <div class="grp" id="mArea" hidden><button class="mb" id="mVDel">Poista piste</button><button class="mb" id="mAClr">Tyhjennä alue</button></div>
     </div>
     <div class="mz"><button class="mb" id="mIn" aria-label="Lähennä">+</button><button class="mb" id="mOut" aria-label="Loitonna">−</button></div>
     <div id="mInfo"></div><div id="scale"></div><div class="attr">© Maanmittauslaitos</div>
   </div>
   <div class="card" id="mSet" hidden>
-    <label>MML API-avain<input id="mKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="liitä avain tähän"></label>
+    <label>MML API-avain<input id="mKey" data-syskb autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="liitä avain tähän"></label>
     <p class="note">Avain on ilmainen: <a href="https://www.maanmittauslaitos.fi/en/node/13473" style="color:var(--acc)">MML:n ohje API-avaimesta</a>. Avain tallentuu vain tähän puhelimeen.</p>
     <label>Tallennettava tarkkuus<select id="mDet"><option value="12">2 m (normaali)</option><option value="13">1 m (tarkka)</option><option value="14">0,5 m (erittäin tarkka)</option></select></label>
     <p class="note" id="mEst"></p>
@@ -264,9 +316,13 @@ body.mapon main{padding:0;max-width:none}
   <div class="card"><div class="grid" id="pf"></div></div>
   <details class="card"><summary>Varmuuskopio</summary>
     <p class="note">Kopioi teksti talteen tai liitä aiemmin tallennettu teksti ja paina Palauta. MML API-avain ei tule varmuuskopioon, vaan nykyinen avain säilyy palautuksessa.</p>
-    <textarea id="bk" class="mono" spellcheck="false"></textarea>
+    <textarea id="bk" data-syskb class="mono" spellcheck="false"></textarea>
     <div class="row" style="margin-top:8px"><button class="btn" id="bExp">Kopioi tiedot</button><button class="btn" id="bImp">Palauta</button></div>
   </details>
+  <div class="card">
+    <label>Näppäimistö ja valintalistat<select id="kbdSel"><option value="night">Sovelluksen omat yötilassa</option><option value="always">Sovelluksen omat aina</option><option value="off">Puhelimen omat aina</option></select></label>
+    <p class="note">Puhelimen näppäimistö ja valintalista eivät muutu punaisiksi yötilassa, joten sovellus näyttää silloin omansa. Tekstinäppäimistön alarivin näppäimistökuvake vaihtaa kentän puhelimen näppäimistölle. API-avain ja varmuuskopio käyttävät aina puhelimen näppäimistöä, jotta liittäminen onnistuu.</p>
+  </div>
   <div class="card">
     <button class="btn warn hold" id="bReset"><i></i><span>Pidä 10 s: tehdasnollaus</span></button>
     <p class="note">Poistaa profiilit, paikkapisteet, TA-kortin, sijainnit, API-avaimen ja tallennetut kartat tästä laitteesta.</p>
@@ -284,6 +340,23 @@ body.mapon main{padding:0;max-width:none}
   <button data-s="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Kartta</button>
   <button data-s="prof"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-5h4v5"/></svg>Profiili</button>
 </nav>
+
+<button type="button" class="btn pri" id="upd" hidden>Uusi versio ladattu – päivitä napauttamalla</button>
+
+<!-- OMA NÄPPÄIMISTÖ (näppäimet piirtää Ui-moduuli) -->
+<div id="kb" role="group" aria-label="Näppäimistö">
+  <div class="kt"><span id="kbLab"></span><span id="kbOld"></span><button type="button" tabindex="-1" data-a="clr" class="fn">Tyhjennä</button><button type="button" tabindex="-1" data-a="done" class="go">Valmis</button></div>
+  <div id="kbKeys"></div>
+</div>
+<!-- OMA VALINTALISTA (korvaa puhelimen pudotusvalikon) -->
+<div id="sh">
+  <div class="shb"></div>
+  <div class="shp" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="shh"><span id="shT"></span><button type="button" id="shX">Sulje</button></div>
+    <div class="shg" id="shG"></div>
+    <div class="shl" id="shL" role="listbox"></div>
+  </div>
+</div>
 
 <div id="lock"><div class="lk">
   <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#222" stroke-width="6"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#666" stroke-width="6" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg>
@@ -450,8 +523,10 @@ if(typeof module!=="undefined")module.exports=Core;
 </script>
 <script>
 {
-const VERSION="web 2.2";
+const VERSION="web 2.5";
 const $=id=>document.getElementById(id);
+// kenttä kiinni ennen kuin kenttien arvoja kirjoitetaan ohjelmasta tai sivu vaihtuu (avoin kenttä voi olla tyhjennettynä, ks. Ui)
+const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();Ui.settle()};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=(v,d)=>{const x=parseFloat(String(v??"").replace(",",".").replace(/\s/g,""));return isNaN(x)?d:x};
 const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
@@ -459,14 +534,31 @@ const fi=(x,d)=>x.toFixed(d).replace(".",",").replace("-","−");
 const KEY="ta-laskin-v1";let st,storeOk=true;
 function fresh(){return {profiles:[Core.defaultProfile()],cur:0,shot:{amet:"300",ws:"0",wd:"3",ang:"0",tc:"15",ph:"1013",rh:"50"},
   card:Array.from({length:10},()=>({name:"",amet:""})),pos:{mode:"ta",unit:"piiru",own:"",brg:"",dist:"",ppA:"",brgA:"",ppB:"",brgB:"",ref:"KOK",corr:"0",ucorr:"0",kok34:"89",kyear:"2015",kann:"2.8"},
-  points:Array.from({length:20},()=>({num:"",mgrs:""})),night:false,tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"}}}
+  points:Array.from({length:20},()=>({num:"",mgrs:""})),night:false,kbd:"night",tri:{mm:"",mrad:"",dist:"",order:[]},map:{E:430000,N:7000000,z:3,key:"",det:"12",slot:"B"},area:[]}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles&&s.profiles.length){const f=fresh();if(s.pos){const q=s.pos;if((q.kok34===undefined||q.kok34==='66')&&(q.nek===undefined||q.nek==='99')&&(q.kyear===undefined||q.kyear==='2006')&&(q.kann===undefined||q.kann==='1.8')){q.kok34='89';q.nek='123';q.kyear='2015';q.kann='2.8'}if(q.ref==='NEK'||q.ref==='E')q.ref='KOK';const r=s.pos.ref;if(r==='N')s.pos.ref='KOK';else if(r==='E')s.pos.ref='NEK';else if(r==='K'&&(s.pos.corr||'0')==='0'&&!s.pos.kok35)s.pos.ref='KOK'}if(Array.isArray(s.points))while(s.points.length<20)s.points.push({num:"",mgrs:""});return {...f,...s,shot:{...f.shot,...s.shot},pos:{...f.pos,...s.pos},tri:{...f.tri,...s.tri},map:{...f.map,...s.map}}}}catch(e){storeOk=false}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false}}
-st=load();
+// Tallennuksen ja varmuuskopion rakenteen tarkistus: puuttuvat tai väärän tyyppiset osat korvataan tyhjillä tai oletuksilla,
+// jotta viallinen tieto ei kaada sovellusta käynnistyksessä. Kelvollisen tilan arvoihin ei kosketa.
+function norm(s){const f=fresh(),str=v=>v==null?"":String(v),isO=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+  const rows=(a,n,d)=>{a=(Array.isArray(a)?a:[]).filter(isO).map(r=>{const o={};for(const k in d)o[k]=str(r[k]);return o});while(a.length<n)a.push({...d});return a};
+  s.profiles=(Array.isArray(s.profiles)?s.profiles:[]).filter(isO).slice(0,20);if(!s.profiles.length)s.profiles=f.profiles;
+  for(const p of s.profiles)p.name=str(p.name);
+  s.cur=Number.isInteger(s.cur)&&s.cur>=0&&s.cur<s.profiles.length?s.cur:0;
+  for(const g of ["shot","pos","tri","map"])if(!isO(s[g]))s[g]=f[g];
+  for(const g of ["shot","pos"])for(const k in f[g])s[g][k]=str(s[g][k]??f[g][k]);
+  for(const k of ["mm","mrad","dist"])s.tri[k]=str(s.tri[k]);
+  s.tri.order=(Array.isArray(s.tri.order)?s.tri.order:[]).filter(k=>k==="mm"||k==="mrad"||k==="dist");
+  s.card=rows(s.card,10,{name:"",amet:""}).slice(0,10);s.points=rows(s.points,20,{num:"",mgrs:""});
+  for(const k of ["E","N","z"])if(typeof s.map[k]!=="number"||!isFinite(s.map[k]))s.map[k]=f.map[k];
+  s.map.key=str(s.map.key);s.map.det=str(s.map.det??f.map.det);
+  s.area=(Array.isArray(s.area)?s.area:[]).filter(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==="number"&&isFinite(v))).slice(0,100);   // kartan alueraja
+  s.night=!!s.night;if(!["night","always","off"].includes(s.kbd))s.kbd="night";
+  return s}
+st=norm(load());
 // ---------- navigointi ----------
 const TITLES={ta:"Tuliasema",kortti:"TA-kortti",tj:"Tulenjohto",pp:"Paikkapisteet",map:"Kartta",kolmio:"TA-kolmio",prof:"Profiili"};
 let page="ta";
-function show(s){page=s;for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
+function show(s){unfocus();page=s;for(const b of $("nav").children)b.classList.toggle("on",b.dataset.s===s);
   for(const sec of document.querySelectorAll("section"))sec.classList.toggle("on",sec.id==="s-"+s);
   $("ttl").firstChild.nodeValue=TITLES[s];sub();if(s==="kortti")calcCard();if(s==="tj")calcTj();if(s==="pp")renderPts();document.body.classList.toggle("mapon",s==="map");if(s==="map")Map2.open();window.scrollTo(0,0)}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)});
@@ -480,7 +572,7 @@ function renderProfSel(){const o=st.profiles.map((p,i)=>`<option value="${i}">${
 function renderProf(){const p=st.profiles[st.cur];
   $("pf").innerHTML=PF.map(([k,l,t,opts])=>t==="sel"?`<label>${l}<select data-k="${k}">${opts.map(o=>`<option${p[k]===o?" selected":""}>${o}</option>`).join("")}</select></label>`
    :`<label>${l}<input data-k="${k}" ${k==="zero_temp_c"?"data-neg ":""}${t==="text"?'autocomplete="off"':'inputmode="decimal"'} value="${esc(t==="text"?p[k]:k==="twist_mm"?(p[k]>0?String(+(p[k]/25.4).toFixed(2)).replace(".",","):""):String(p[k]??"").replace(".",","))}"></label>`).join("");
-  $("msgP").textContent="";$("msgP").className="msg"}
+  addPm($("pf"));$("msgP").textContent="";$("msgP").className="msg"}
 $("pf").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const p=st.profiles[st.cur];
   p[k]=(k==="name"||k==="drag_model"||k==="click_unit")?e.target.value:num(e.target.value,null);if(k==="twist_mm"&&p[k]!=null)p[k]=p[k]*25.4;
   const err=Core.validate(p);$("msgP").textContent=err||"Tallennettu";$("msgP").className="msg"+(err?" err":"");
@@ -544,7 +636,7 @@ function calcTa(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgTa"),
   $("facts").innerHTML=f.map(([k,v])=>`<div${k==="Lakikorkeus"?' class="w"':""}><span>${k}</span><span>${v}</span></div>`).join("");
   m.textContent=r.mach<1?"ALIÄÄNINEN – luoti on hidastunut alle äänennopeuden, tulos on epävarma":r.mach<1.2?"TRANSONINEN – luoti lähellä äänennopeutta, epävarmuus kasvaa":"";m.className="msg"+(r.mach<1.2?" err":"")}
 // ---------- TA-kortti ----------
-$("tk").innerHTML=st.card.map((c,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${esc(c.name)}" autocomplete="off" placeholder="kohde"></td><td><input data-i="${i}" data-f="amet" inputmode="numeric" value="${esc(c.amet)}"></td><td class="out" id="k${i}a"></td><td class="out" id="k${i}b"></td><td class="out" id="k${i}c"></td><td class="out" id="k${i}d"></td></tr>`).join("");
+$("tk").innerHTML=st.card.map((c,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${esc(c.name)}" autocomplete="off" placeholder="kohde" aria-label="Kohde, rivi ${i+1}"></td><td><input data-i="${i}" data-f="amet" inputmode="numeric" value="${esc(c.amet)}" aria-label="Amet (m), rivi ${i+1}"></td><td class="out" id="k${i}a"></td><td class="out" id="k${i}b"></td><td class="out" id="k${i}c"></td><td class="out" id="k${i}d"></td></tr>`).join("");
 $("tk").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.card[i][e.target.dataset.f]=e.target.value;save();if(e.target.dataset.f==="amet")calcCard()});
 function calcCard(){const p=st.profiles[st.cur],err=Core.validate(p),m=$("msgK");
   for(let i=0;i<10;i++)for(const c of "abcd")$("k"+i+c).textContent="";
@@ -579,7 +671,7 @@ function findPt(n){const p=st.points.find(p=>pid(p.num)===n&&p.mgrs.trim());retu
 let lastMgrs="";
 function brg(v,name){const b=Core.bearingValue(v);if(b==null)throw `${name} puuttuu`;const f=Core.UNITS[st.pos.unit];if(b<0||b>=f)throw `${name}: sallittu 0–${f-1} (${UN[st.pos.unit]})`;return b}
 function precNote(list){const w=list.map(([n,mg])=>[n,Core.precOf(mg)]).filter(([,p])=>p>1);return w.length?" · Huom. tarkkuus: "+w.map(([n,p])=>`${n} ${p>=1000?p/1000+" km":p+" m"}`).join(", "):""}
-function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textContent=mg;lastMgrs=mg==="–"?"":mg;$("tjFacts").innerHTML=f.map(([k,v])=>`<div${k==="Vyöh."?' class="w"':""}><span>${k}</span><span>${esc(v)}</span></div>`).join("")};
+function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textContent=mg;lastMgrs=mg==="–"?"":mg;$("tjFacts").innerHTML=f.map(([k,v])=>`<div${k==="Vyöh."?' class="w"':""}><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")};
   try{let r;
     if(P.mode==="pp"){const a=pid(P.ppA),b=pid(P.ppB);if(!a||!b)throw "Anna PP-tunnukset";
       const ma=findPt(a),mb=findPt(b);if(!ma)throw `PP ${a} puuttuu`;if(!mb)throw `PP ${b} puuttuu`;
@@ -594,7 +686,7 @@ function calcTj(){const P=st.pos,m=$("msgTj"),out=(mg,f)=>{$("tjRes").textConten
 $("bCopy").onclick=async()=>{if(!lastMgrs)return;try{await navigator.clipboard.writeText(lastMgrs);$("msgTj").textContent="Kopioitu: "+lastMgrs}catch(e){$("msgTj").textContent="Kopiointi ei onnistunut"}};
 // ---------- PP ----------
 const PPS=["ref","ucorr","kok34","kyear","kann"];for(const k of PPS){$(k).value=st.pos[k];$(k).addEventListener("input",()=>{st.pos[k]=$(k).value;save();tjUi();calcTj()})}
-function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6" placeholder="tunnus" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
+function renderPts(){$("ppList").innerHTML=st.points.map((p,i)=>`<div class="pp"><input data-i="${i}" data-f="num" data-fresh autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="6" placeholder="tunnus" aria-label="PP-tunnus, rivi ${i+1}" value="${esc(p.num)}"><input data-i="${i}" data-f="mgrs" class="mono" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MGRS" aria-label="MGRS, rivi ${i+1}" value="${esc(p.mgrs)}"></div>`).join("");checkPts()}
 function checkPts(){const used={},errs=[];document.querySelectorAll("#ppList input").forEach(el=>el.classList.remove("bad"));
   st.points.forEach((p,i)=>{if(!p.mgrs.trim())return;const n=pid(p.num),row=document.querySelectorAll("#ppList .pp")[i];
     try{Core.parseMgrs(p.mgrs)}catch(e){errs.push(`Rivi ${i+1}: ${e}`);row&&row.children[1].classList.add("bad")}
@@ -607,7 +699,9 @@ $("own").addEventListener("change",()=>{if(!st.pos.own.trim())return;const v=Z(s
 for(const k of ["ppA","ppB"])$(k).addEventListener("change",()=>{const v=pid($(k).value);$(k).value=v;st.pos[k]=v;save();calcTj()});
 $("ppList").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;st.points[i][e.target.dataset.f]=e.target.value;save();checkPts()});
 // ---------- yötila ----------
-function applyNight(){document.body.classList.toggle("night",!!st.night);document.querySelector('meta[name=theme-color]').content=st.night?"#000000":"#14190f"}
+function applyNight(){unfocus();
+  document.body.classList.toggle("night",!!st.night);document.querySelector('meta[name=theme-color]').content=st.night?"#000000":"#14190f";
+  $("bNight").setAttribute("aria-pressed",!!st.night);Ui.sync();if(page==="map")Map2.render()}
 $("bNight").onclick=()=>{st.night=!st.night;save();applyNight()};
 // ---------- lukitus ----------
 const lock=$("lock"),ring=$("ring"),C=326.7;let hold=null,darkT=null,raf=null;
@@ -620,7 +714,17 @@ const rel=()=>{if(hold==null)return;hold=null;cancelAnimationFrame(raf);ring.sty
 lock.addEventListener("pointerup",rel);lock.addEventListener("pointercancel",rel);lock.addEventListener("contextmenu",e=>e.preventDefault());
 // ---------- varmuuskopio ja nollaus ----------
 $("bExp").onclick=async()=>{const c=JSON.parse(JSON.stringify(st));if(c.map)c.map.key="";const t=JSON.stringify(c);$("bk").value=t;try{await navigator.clipboard.writeText(t);$("msgP").textContent="Tiedot kopioitu leikepöydälle"}catch(e){$("msgP").textContent="Kopioi teksti kentästä"}$("msgP").className="msg"};
-$("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.profiles.length)throw 0;if(s.map&&!s.map.key&&st.map&&st.map.key)s.map.key=st.map.key;localStorage.setItem(KEY,JSON.stringify(s));st=load();init();$("msgP").textContent="Tiedot palautettu";$("msgP").className="msg"}catch(e){$("msgP").textContent="Teksti ei ole kelvollinen varmuuskopio";$("msgP").className="msg err"}};
+// Palautus korvaa kaiken, joten se vahvistetaan toisella painalluksella (kuten profiilin poisto). Teksti tarkistetaan jo ensimmäisellä.
+{const b=$("bImp"),m=$("msgP"),say=(t,err)=>{m.textContent=t;m.className="msg"+(err?" err":"")};let arm=0,txt="",tm=0;
+ const idle=()=>{clearTimeout(tm);arm=0;b.textContent="Palauta"};
+ b.onclick=()=>{const t=$("bk").value;let s;
+   try{s=JSON.parse(t);if(!s||typeof s!=="object"||!Array.isArray(s.profiles)||!s.profiles.length)throw 0}catch(e){idle();say("Teksti ei ole kelvollinen varmuuskopio",1);return}
+   if(!arm||t!==txt||Date.now()-arm>6000){idle();arm=Date.now();txt=t;b.textContent="Vahvista";tm=setTimeout(idle,6000);
+     const np=(Array.isArray(s.points)?s.points:[]).filter(p=>p&&String(p.mgrs??"").trim()).length;
+     say(`Palautus korvaa nykyiset tiedot. Varmuuskopiossa ${s.profiles.length} profiilia ja ${np} paikkapistettä – vahvista painamalla uudelleen.`,1);return}
+   idle();const key=st.map.key;
+   try{localStorage.setItem(KEY,JSON.stringify(s));st=norm(load());if(!st.map.key.trim())st.map.key=key;save();init();say("Tiedot palautettu")}
+   catch(e){say("Palautus ei onnistunut: selain ei salli tallennusta",1)}}}
 {const b=$("bReset"),bar=b.querySelector("i"),lbl=b.querySelector("span");let t0=null,rf=null;
  const step=()=>{if(t0==null)return;const p=Math.min(1,(performance.now()-t0)/10000);bar.style.width=p*100+"%";lbl.textContent=p<1?`Pidä… ${Math.ceil(10-p*10)} s`:"";
    if(p>=1){t0=null;try{localStorage.removeItem(KEY)}catch(e){}try{caches.delete("ta-tiles-1")}catch(e){}st=fresh();save();init();show("prof");$("msgP").textContent="NOLLATTU – kaikki tiedot poistettu";$("msgP").className="msg err";bar.style.width=0;lbl.textContent="Pidä 10 s: tehdasnollaus";return}rf=requestAnimationFrame(step)};
@@ -659,7 +763,7 @@ $("bImp").onclick=()=>{try{const s=JSON.parse($("bk").value);if(!s.profiles||!s.
    save()}
  for(const k in F){$(F[k]).value=T()[k];$(F[k]).addEventListener("input",()=>{const t=T();t[k]=$(F[k]).value;t.order=t.order.filter(x=>x!==k);t.order.push(k);solve()})}
  $("kPre").onchange=()=>{const v=$("kPre").value;if(!v)return;const t=T();t.mm=v;$("kMm").value=v;t.order=t.order.filter(x=>x!=="mm");t.order.push("mm");solve()};
- $("kClr").onclick=()=>{const t=T();t.mm=t.mrad=t.dist="";t.order=[];for(const k in F)$(F[k]).value="";$("kPre").value="";solve()};
+ $("kClr").onclick=()=>{unfocus();const t=T();t.mm=t.mrad=t.dist="";t.order=[];for(const k in F)$(F[k]).value="";$("kPre").value="";solve()};
  $("kAmet").onclick=()=>{const d=Math.round(num(T().dist,0));if(!(d>=10)){$("msgKo").textContent="Etäisyys puuttuu";$("msgKo").className="msg err";return}
    st.shot.amet=String(d);$("amet").value=d;save();calcTa();$("msgKo").textContent=`Amet ${d} m siirretty Tuliasema-sivulle`};
  window.triInit=()=>{for(const k in F)$(F[k]).value=T()[k];solve()};solve()}
@@ -693,11 +797,16 @@ function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.roun
   const key=mv().key.trim(),need=new Set();
   if(key){const [e0,n1]=toW(0,0),[e1,n0]=toW(W,H),c0=Math.max(0,Math.floor((e0-X0)/tM)),c1=Math.floor((e1-X0)/tM),r0=Math.max(0,Math.floor((Y0-n1)/tM)),r1=Math.floor((Y0-n0)/tM);
     for(let rr=r0;rr<=r1;rr++)for(let c=c0;c<=c1;c++){const k=L+"/"+rr+"/"+c;need.add(k);let im=imgs.get(k);
-      if(!im){im=new Image();im.alt="";im.onerror=()=>{im.style.visibility="hidden"};im.src=url(L,rr,c);tl.appendChild(im);imgs.set(k,im)}
+      if(!im){im=new Image();im.alt="";im.onerror=()=>{im.style.visibility="hidden";im.bad=1;req()};im.src=url(L,rr,c);tl.appendChild(im);imgs.set(k,im)}
       const [x,y]=toS(X0+c*tM,Y0-rr*tM),sz=tM/r;im.style.left=x+"px";im.style.top=y+"px";im.style.width=im.style.height=(sz+.6)+"px"}}
   for(const [k,im] of imgs)if(!need.has(k)){im.remove();imgs.delete(k)}
   // päällys
   const g=geom(),A=getComputedStyle(document.body).getPropertyValue("--acc").trim(),HOT=getComputedStyle(document.body).getPropertyValue("--hot").trim();let o="";
+  const NI=document.body.classList.contains("night"),BG=NI?"#000":"#14190f",OWN=NI?HOT:"#7fd1ff"; // yötilassa ei vaaleansinistä eikä oliivia
+  // alueraja: näkyy kaikissa tiloissa; kulmapisteiden kahvat piirretään lopuksi ja vain Alue-tilassa. Yötilassa punainen, muuten valkoinen mustalla pohjaviivalla.
+  const AR=st.area.map(([E,N])=>toS(E,N)),AC=NI?HOT:"#fff";
+  if(AR.length>1){const d=AR.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" "),tag=AR.length>2?"polygon":"polyline";
+    o+=`<${tag} points="${d}" fill="${AR.length>2?(NI?"rgba(255,59,47,.1)":"rgba(255,255,255,.1)"):"none"}" stroke="#000" stroke-width="5" stroke-opacity=".55" stroke-linejoin="round"/><${tag} points="${d}" fill="none" stroke="${AC}" stroke-width="2.5" stroke-dasharray="10 6" stroke-linejoin="round"/>`}
   // KP34-ruudukko
   try{const c=[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Core.tmTo34(...toW(x,y))),e0=Math.min(...c.map(v=>v[0])),e1=Math.max(...c.map(v=>v[0])),n0=Math.min(...c.map(v=>v[1])),n1=Math.max(...c.map(v=>v[1]));
     const st_=[1000,10000,100000].find(v=>v/r>=45)||100000,GC=document.body.classList.contains("night")?HOT:"#9b2d6a",lab=v=>String(Math.round(v/1000)%100).padStart(2,"0");
@@ -710,9 +819,11 @@ function render(){if(!W)return;const z=mv().z,L=Math.max(0,Math.min(15,Math.roun
         const t=(6-x1)/(x2-x1),ly=y1+(y2-y1)*t;if(ly>76&&ly<H-70)o+=`<text x="6" y="${ly-2}" font-size="11" font-weight="700" fill="${GC}" font-family="-apple-system,sans-serif">${lab(n)}</text>`}}}catch(e){}
   for(const [a,b,c,d] of g.rays){const [x1,y1]=toS(a,b),[x2,y2]=toS(c,d);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="5" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HOT}" stroke-width="2.5"/>`}
   if(live){const [x1,y1]=toS(live.E0,live.N0),[x2,y2]=toS(live.E1,live.N1);o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#000" stroke-width="6" opacity=".5"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${A}" stroke-width="3" stroke-dasharray="8 5"/>`}
-  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);{const L=p.num.length,rr=L<=2?13:L<=3?16:20,fs=L<=3?13:11;o+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="#14190f" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${esc(p.num)}</text>`}}
-  if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="#14190f" stroke="#7fd1ff" stroke-width="2.5"/>`}
+  for(const p of pts()){const [x,y]=toS(p.t.E,p.t.N);{const L=p.num.length,rr=L<=2?13:L<=3?16:20,fs=L<=3?13:11;o+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${BG}" stroke="${A}" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${A}" font-family="-apple-system,sans-serif">${esc(p.num)}</text>`}}
+  if(g.own){const [x,y]=toS(g.own.E,g.own.N);o+=`<path d="M${x} ${y-15}L${x+13} ${y+10}L${x-13} ${y+10}Z" fill="${BG}" stroke="${OWN}" stroke-width="2.5"/>`}
   if(g.target){const [x,y]=toS(g.target.E,g.target.N);o+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${HOT}" stroke-width="3"/><path d="M${x-18} ${y}H${x+18}M${x} ${y-18}V${y+18}" stroke="${HOT}" stroke-width="2.5"/>`}
+  if(mode==="area")AR.forEach(([x,y],i)=>{const s=i===selV;   // kulmapisteiden kahvat numeroituina, valittu täytettynä
+    o+=`<circle cx="${x}" cy="${y}" r="${s?12:10}" fill="${s?AC:BG}" stroke="${s?BG:AC}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${s?BG:AC}" font-family="-apple-system,sans-serif">${i+1}</text>`});
   ov.innerHTML=o;
   // mittakaava
   const nice=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000];let m=nice.find(v=>v/r>=70)||100000;let cm="";try{cm=Core.tmToMgrs(mv().E,mv().N)+" · "}catch(e){}$("scale").textContent="KP34 "+cm+(m>=1000?m/1000+" km":m+" m")+" ≈ "+Math.round(m/r)+" px";
@@ -723,21 +834,45 @@ function showInfo(g){const P=st.pos;let t=msg?esc(msg)+"<br>":"";
   else if(P.mode==="pp"&&P.ppA&&P.brgA)t+=`PP${esc(P.ppA)} ${esc(P.brgA)}${P.ppB&&P.brgB?` · PP${esc(P.ppB)} ${esc(P.brgB)}`:""}${g.target?` → <b>${esc(safeM(g.target))}</b>`:""}`;
   else if(P.mode==="ta"&&g.target)t+=`Oma → ${esc(P.brg)} · ${esc(P.dist)} m → <b>${esc(safeM(g.target))}</b>`;
   else if(!msg)t=mode==="add"?"Napauta karttaa lisätäksesi PP:n. Vedä pistettä siirtääksesi.":mode==="meas"?"Vedä paikkapisteestä tai omasta sijainnista kohteeseen.":"";
+  if(mode==="area")t=(msg?esc(msg)+"<br>":"")+areaInfo()+(mv().key.trim()?"":"<br>Syötä MML API-avain asetuksiin (⚙), niin kartta näkyy.");   // Alue-tilassa tietoruutu kertoo alueesta
+  // jos yksikään näkyvän alueen karttaruutu ei latautunut, kerrotaan syy tyhjän kartan sijaan
+  if(mv().key.trim()&&imgs.size&&[...imgs.values()].every(im=>im.bad))t+=(t?"<br>":"")+"Karttaruutuja ei saatu ladattua. Tarkista API-avain ja verkko – ilman verkkoa näkyvät vain etukäteen tallennetut alueet.";
   info.innerHTML=t}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
 function zoomAt(x,y,nz){nz=Math.max(1,Math.min(16,nz));const [E,N]=toW(x,y);mv().z=nz;const [E2,N2]=toW(x,y);mv().E+=E-E2;mv().N+=N-N2;req()}
 function hit(x,y){let best=null,bd=30;for(const p of pts()){const [px,py]=toS(p.t.E,p.t.N),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best={kind:"pp",p}}}
   const o=st.pos.own.trim()?tm(st.pos.own):null;if(o){const [px,py]=toS(o.E,o.N),d=Math.hypot(px-x,py-y);if(d<bd)best={kind:"own",t:o}}return best}
 const P=new Map();let G=null;
+// --- alueraja: yksi monikulmio, kulmapisteet ETRS-TM35FIN-koordinaatteina [E,N] taulukossa st.area (tallentuu ja tulee varmuuskopioon) ---
+// Alue-tilassa napautus lisää kulmapisteen (reunaviivan kohdalle napautettaessa sen väliin, muuten viimeiseksi), pisteen vetäminen
+// siirtää sitä ja pisteen napautus valitsee sen (Poista piste). Kartan siirto ja zoomaus toimivat kuten muissakin tiloissa.
+let selV=-1;
+const wr=(x,y)=>toW(x,y).map(v=>Math.round(v*10)/10);
+function hitV(x,y){let best=-1,bd=28;st.area.forEach(([E,N],i)=>{const [px,py]=toS(E,N),d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i}});return best}
+function addV(x,y){const a=st.area,n=a.length;if(n>=100){msg="Alueessa on jo 100 kulmapistettä";req();return}
+  let at=n,bd=18;
+  for(let i=0;i<(n>2?n:n-1);i++){const [x1,y1]=toS(...a[i]),[x2,y2]=toS(...a[(i+1)%n]),dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy,
+      t=L?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/L)):0,d=Math.hypot(x-(x1+t*dx),y-(y1+t*dy));if(d<bd){bd=d;at=i+1}}
+  a.splice(at,0,wr(x,y));selV=at;save();req()}
+function areaInfo(){const a=st.area,n=a.length;if(!n)return "Napauta karttaa lisätäksesi alueen kulmapisteet.";
+  let s=0,p=0;const [e0,n0]=a[0];                       // pinta-ala kengännauhakaavalla (origo ensimmäisessä pisteessä), piiri reunojen summana
+  for(let i=0;i<n;i++){const [e1,n1]=a[i],[e2,n2]=a[(i+1)%n];s+=(e1-e0)*(n2-n0)-(e2-e0)*(n1-n0);if(n>2||i<n-1)p+=Math.hypot(e2-e1,n2-n1)}
+  s=Math.abs(s)/2;const len=p<1000?Math.round(p)+" m":fi(p/1000,2)+" km",ala=s<1e4?Math.round(s)+" m²":s<1e6?fi(s/1e4,s<1e5?2:1)+" ha":fi(s/1e6,2)+" km²";
+  let t=n===1?"1 kulmapiste – napauta lisää.":n===2?`2 kulmapistettä · väli ${len} – napauta lisää.`:`Alue: ${n} kulmapistettä · <b>${ala}</b> · piiri ${len}`;
+  if(selV>=0&&selV<n)t+=`<br>Piste ${selV+1}: <b>${esc(safeM({E:a[selV][0],N:a[selV][1]}))}</b>`;
+  else if(n>2)t+="<br>Vedä pistettä siirtääksesi. Napauta reunaviivaa lisätäksesi pisteen väliin.";
+  return t}
 const xy=e=>{const r=wrap.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 wrap.addEventListener("pointerdown",e=>{if(e.target.closest(".mb"))return;wrap.setPointerCapture(e.pointerId);const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
   if(P.size===2){live=null;const [a,b]=[...P.values()];G={t:"pinch",d0:Math.hypot(a[0]-b[0],a[1]-b[1]),z0:mv().z};req();return}
   if(P.size>2)return;msg="";const h=hit(x,y);
   if(mode==="meas"&&h){const t=h.kind==="pp"?h.p.t:h.t;G={t:"meas",h};live={E0:t.E,N0:t.N,E1:t.E,N1:t.N};req();return}
   if(mode==="add"&&h&&h.kind==="pp"){G={t:"drag",h};return}
+  if(mode==="area"){const i=hitV(x,y);if(i>=0){G={t:"vdrag",i,x0:x,y0:y,mv:false};return}}
   G={t:"pan",x,y,x0:x,y0:y}});
 wrap.addEventListener("pointermove",e=>{if(!P.has(e.pointerId)||!G)return;const [x,y]=xy(e);P.set(e.pointerId,[x,y]);
   if(G.t==="pinch"&&P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,G.z0+Math.log2(d/G.d0));return}
+  if(G.t==="vdrag"){if(!G.mv&&Math.hypot(x-G.x0,y-G.y0)<6)return;G.mv=true;selV=G.i;st.area[G.i]=wr(x,y);req();return}   // kulmapisteen siirto
   if(G.t==="pan"){mv().E-=(x-G.x)*res();mv().N+=(y-G.y)*res();G.x=x;G.y=y;req();return}
   if(G.t==="meas"){const [E,N]=toW(x,y);live.E1=E;live.N1=N;const b=liveBearing();msg=`${G.h.kind==="pp"?"PP"+G.h.p.num:"Oma"} → ${fmtB(b.v)} · ${Math.round(b.d)} m`;req();return}
   if(G.t==="drag"){const [E,N]=toW(x,y);try{st.points[G.h.p.i].mgrs=Core.tmToMgrs(E,N)}catch(e){}req()}});
@@ -752,7 +887,8 @@ function pickSlot(n){const P=st.pos,a=pid(P.ppA),b=pid(P.ppB);if(n===a)return "A
   if(!a||!P.brgA)return "A";if(!b||!P.brgB)return "B";return st.map.slot==="A"?"B":"A"}
 function end(e){if(!P.has(e.pointerId))return;const [x,y]=xy(e);P.delete(e.pointerId);if(!G)return;
   if(G.t==="pinch"){if(P.size===0)G=null;else G={t:"none"};save();return}
-  if(G.t==="pan"){if(mode==="add"&&Math.hypot(x-G.x0,y-G.y0)<8)addPP(...toW(x,y));G=null;save();return}
+  if(G.t==="vdrag"){if(!G.mv)selV=selV===G.i?-1:G.i;G=null;save();req();return}   // napautus ilman vetoa = valinta päälle tai pois
+  if(G.t==="pan"){const tap=Math.hypot(x-G.x0,y-G.y0)<8;if(tap&&mode==="add")addPP(...toW(x,y));else if(tap&&mode==="area")addV(x,y);G=null;save();return}
   if(G.t==="drag"){const p=st.points[G.h.p.i];msg=`PP ${p.num} siirretty: ${p.mgrs}`;G=null;save();sync();req();return}
   if(G.t==="meas"){const b=liveBearing(),h=G.h;live=null;G=null;
     if(b.d/res()<15){msg="Vedä pidemmälle";req();return}
@@ -766,9 +902,12 @@ function addPP(E,N){const used=new Set(st.points.map(p=>pid(p.num)));const i=st.
   if(i<0){msg="Kaikki 20 riviä käytössä – poista piste PP-sivulla";req();return}let n=1;while(used.has(String(n)))n++;
   let mg;try{mg=Core.tmToMgrs(E,N)}catch(e){msg=String(e);req();return}st.points[i]={num:String(n),mgrs:mg};msg=`PP ${n} lisätty: ${st.points[i].mgrs}`;save();sync();req()}
 function sync(){for(const k of ["own","brg","dist","ppA","brgA","ppB","brgB"])$(k).value=st.pos[k];tjUi();calcTj()}
-$("mModes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.mm;msg="";for(const x of $("mModes").children)x.classList.toggle("on",x===b);req()};
+$("mModes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.mm;msg="";selV=-1;$("mArea").hidden=mode!=="area";for(const x of $("mModes").children)x.classList.toggle("on",x===b);req()};
+$("mVDel").onclick=()=>{const a=st.area;if(!a.length)return;a.splice(selV>=0&&selV<a.length?selV:a.length-1,1);selV=-1;save();req()};   // valittu piste, muuten viimeisin
+{const b=$("mAClr");let arm=0,tm=0;const idle=()=>{clearTimeout(tm);arm=0;b.textContent="Tyhjennä alue"};   // koko alueen poisto vahvistetaan toisella painalluksella
+ b.onclick=()=>{if(!st.area.length)return;if(!arm){arm=1;b.textContent="Vahvista";tm=setTimeout(idle,3000);return}idle();st.area=[];selV=-1;save();req()}}
 $("mIn").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)+1);$("mOut").onclick=()=>zoomAt(W/2,H/2,Math.round(mv().z)-1);
-$("mFit").onclick=()=>{const g=geom(),L=[...pts().map(p=>p.t),...(g.own?[g.own]:[]),...(g.target?[g.target]:[])];if(!L.length)return;
+$("mFit").onclick=()=>{const g=geom(),L=[...pts().map(p=>p.t),...(g.own?[g.own]:[]),...(g.target?[g.target]:[]),...st.area.map(([E,N])=>({E,N}))];if(!L.length)return;
   const e0=Math.min(...L.map(p=>p.E)),e1=Math.max(...L.map(p=>p.E)),n0=Math.min(...L.map(p=>p.N)),n1=Math.max(...L.map(p=>p.N));
   mv().E=(e0+e1)/2;mv().N=(n0+n1)/2;const span=Math.max(e1-e0,(n1-n0)*W/H,500)*1.4;mv().z=Math.max(1,Math.min(14,Math.log2(R0*W/span)));save();req()};
 $("mGear").onclick=()=>{$("mSet").hidden=!$("mSet").hidden;est();store();if(!$("mSet").hidden)$("mSet").scrollIntoView({behavior:"smooth"})};
@@ -799,15 +938,148 @@ return {open,render:req}})();
 // ---------- ±-painikkeet (iPhonen numeronäppäimistössä ei ole miinusta) ----------
 function addPm(root){root.querySelectorAll("input[data-neg]:not([data-pm])").forEach(el=>{el.dataset.pm=1;const w=document.createElement("div");w.className="pm";
   el.parentNode.insertBefore(w,el);w.appendChild(el);const b=document.createElement("button");b.type="button";b.textContent="±";b.setAttribute("aria-label","Vaihda etumerkki");
-  b.onclick=()=>{const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+(v||"0");el.dispatchEvent(new Event("input",{bubbles:true}))};w.appendChild(b)})}
-new MutationObserver(()=>addPm(document.body)).observe(document.body,{childList:true,subtree:true});addPm(document.body);
+  b.onclick=()=>{if(document.activeElement===el)el.blur();   // avoin (tyhjänä näkyvä) kenttä ensin kiinni, jotta etumerkki vaihtuu voimassa olevasta arvosta
+    const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+(v||"0");el.dispatchEvent(new Event("input",{bubbles:true}))};w.appendChild(b)})}
+addPm(document.body);   // sivun pysyvät kentät; profiililomakkeen kentän lisää renderProf() (ei enää koko sivun muutostarkkailijaa)
+// ---------- oma näppäimistö ja valintalista (yötila) ----------
+// Puhelimen näppäimistöä ja <select>-valintalistaa ei voi värittää verkkosivulta, joten ne eivät seuraa yötilaa.
+// Kun oma tila on päällä (st.kbd: "night" = vain yötilassa, "always" = aina, "off" = ei koskaan):
+//  - kentille asetetaan inputmode="none" (puhelimen näppäimistö ei aukea) ja näytetään #kb
+//  - <select> ei avaudu itse (CSS: pointer-events:none), vaan sen label-napautus avaa #sh-listan
+// Molemmat lähettävät tavalliset input- ja change-tapahtumat, joten muu koodi toimii muuttamatta.
+// Kenttä, jolla on data-syskb, käyttää aina puhelimen näppäimistöä (liittäminen: API-avain, varmuuskopio).
+const Ui=(()=>{
+const kb=$("kb"),kk=$("kbKeys"),sh=$("sh"),shL=$("shL");
+const on=()=>st.kbd==="always"||(st.kbd!=="off"&&!!st.night);
+const elig=el=>!!el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&el.type==="text"))&&!el.hasAttribute("data-syskb")&&!el.disabled&&!el.readOnly;
+const imOf=el=>el.dataset.im??el.getAttribute("inputmode")??"";          // kentän alkuperäinen inputmode
+const setIm=(el,v)=>{if(v)el.setAttribute("inputmode",v);else el.removeAttribute("inputmode")};
+const dirty=new WeakSet();                                                // kentät, joita oma näppäimistö on muuttanut
+let cur=null,layer="num",shift=0,sys=null,swap=false,rep=0,selEl=null,ses=null;   // shift: 0 pienet, 1 yksi iso, 2 lukittu
+function sync(){const a=on();document.body.classList.toggle("cui",a);
+  for(const el of document.querySelectorAll("input,textarea")){if(!elig(el)||el===sys)continue;
+    if(a){if(!("im" in el.dataset))el.dataset.im=el.getAttribute("inputmode")||"";el.setAttribute("inputmode","none")}
+    else if("im" in el.dataset){setIm(el,el.dataset.im);delete el.dataset.im}}
+  if(!a){hide();closeSel()}}
+function labelOf(el){const l=el.closest("label");if(l)for(const n of l.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return n.nodeValue.trim();
+  return el.getAttribute("aria-label")||el.placeholder||""}
+// --- tyhjä pohja: lukukenttä (ja data-fresh-kenttä) avautuu tyhjänä, jotta uuden arvon voi kirjoittaa pyyhkimättä vanhaa ---
+// Toimii sekä puhelimen että omalla näppäimistöllä. Vanha arvo näkyy himmeänä vihjeenä ja palaa kenttään, jos siitä poistutaan
+// kirjoittamatta. Tila (st) ei muutu ennen kuin käyttäjä kirjoittaa, koska avaaminen ja palautus eivät lähetä tapahtumia.
+// Kentän saa oikeasti tyhjäksi askelpalauttimella (tai oman näppäimistön Tyhjennä-näppäimellä).
+// ses = avoinna oleva kenttä {el, v: arvo avattaessa, ph: alkuperäinen vihjeteksti, raw: true kunnes kenttään kirjoitetaan}
+const blank=el=>elig(el)&&el.tagName==="INPUT"&&(/^(decimal|numeric)$/.test(imOf(el))||el.hasAttribute("data-fresh"));
+const raw=el=>!!ses&&ses.el===el&&ses.raw;
+function typed(el){if(!raw(el))return;ses.raw=false;if(ses.ph==null)el.removeAttribute("placeholder");else el.setAttribute("placeholder",ses.ph)}
+function leave(el){if(!ses||ses.el!==el)return;const v=ses.v,r=ses.raw;typed(el);ses=null;if(r&&el.value==="")el.value=v}
+function begin(el){if(ses&&ses.el===el)return;                 // sama kenttä: ikkuna palasi etualalle tai näppäimistö vaihtui
+  if(ses)leave(ses.el);                                        // varmistus: edellinen kenttä kuntoon, vaikka sen focusout olisi jäänyt tulematta
+  ses={el,v:"",ph:null,raw:false};
+  if(blank(el)&&el.value!==""){ses.v=el.value;ses.ph=el.getAttribute("placeholder");ses.raw=true;el.setAttribute("placeholder",el.value);el.value=""}}
+const settle=()=>{if(ses&&document.activeElement!==ses.el)leave(ses.el)};
+// --- näppäimistö: K = näppäin (teksti, toiminto tai merkki, luokka, leveys, pois käytöstä), L = kirjain ---
+const K=(t,a,c,w,off)=>({t,a:a||t,c:c||"",w:w||1,off});
+const L=ch=>({l:ch,c:"",w:1});
+const ARIA={bk:"Poista merkki",pm:"Vaihda etumerkki",prev:"Edellinen kenttä",next:"Seuraava kenttä",shift:"Isot kirjaimet",layer:"Vaihda merkistö",sys:"Puhelimen näppäimistö"," ":"Välilyönti"};
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={bk:svg('<path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 9.5l4 5M16.5 9.5l-4 5"/>'),prev:svg('<path d="M15 5l-7 7 7 7"/>'),next:svg('<path d="M9 5l7 7-7 7"/>'),
+  sys:svg('<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8.5 14h7"/>')};
+const icShift=()=>svg('<path d="M12 3l8 9h-4.5v5h-7v-5H4z"/>'+(shift===2?'<path d="M8.5 20.5h7"/>':""));
+function rows(){
+  if(layer==="num")return [["1","2","3",K("","bk","fn")],["4","5","6",K("±","pm","fn",1,!cur.hasAttribute("data-neg"))],
+    ["7","8","9",K("-","-","fn",1,!cur.hasAttribute("data-dash"))],[K(",",",","",1,imOf(cur)!=="decimal"),"0",K("","prev","fn"),K("","next","go")]];
+  const last=[K(layer==="sym"?"ABC":"#+=","layer","fn",1.7),K("","sys","fn",1.3),"-",K("väli"," ","fn",4.2),".",K("","prev","fn",1.3),K("","next","go",1.3)];
+  if(layer==="sym")return [[..."1234567890"],[...".,-/:;()+=°"],[..."'\"″!?&%@_*#"],[..."×÷<>[]~€$",K("","bk","fn",1.7)],last];
+  return [[..."1234567890"],[..."qwertyuiopå"].map(L),[..."asdfghjklöä"].map(L),[K("","shift","fn",1.7),...[..."zxcvbnm"].map(L),K("","bk","fn",1.7)],last]}
+function draw(){clearTimeout(rep);const up=shift>0;kb.classList.toggle("num",layer==="num");
+  kk.innerHTML=rows().map(r=>'<div class="kr">'+r.map(k=>{if(typeof k==="string")k=K(k);
+    const t=k.l?(up?k.l.toUpperCase():k.l):k.t,a=k.l?t:k.a,face=a==="shift"?icShift():IC[a]||esc(t);
+    return `<button type="button" tabindex="-1" data-a="${esc(a)}"${k.l?` data-l="${k.l}"`:""} class="${k.c}${k.off?" off":""}${a==="shift"&&shift?" lit":""}" style="flex-grow:${k.w}"${ARIA[a]?` aria-label="${ARIA[a]}"`:""}${k.off?' aria-disabled="true"':""}>${face}</button>`}).join("")+"</div>").join("");
+  document.body.style.setProperty("--kbh",kb.offsetHeight+"px")}
+function relabel(){const up=shift>0;for(const b of kk.querySelectorAll("[data-l]")){const t=up?b.dataset.l.toUpperCase():b.dataset.l;b.textContent=t;b.dataset.a=t}
+  const s=kk.querySelector('[data-a="shift"]');if(s){s.classList.toggle("lit",shift>0);s.innerHTML=icShift()}}
+const fire=el=>{dirty.add(el);el.dispatchEvent(new Event("input",{bubbles:true}))};
+function ins(t){const el=cur,v=el.value,s=el.selectionStart??v.length,e=el.selectionEnd??s;
+  if(el.maxLength>0&&v.length-(e-s)+t.length>el.maxLength)return;
+  el.setRangeText(t,s,e,"end");fire(el)}
+function bksp(){const el=cur;if(!el)return;let s=el.selectionStart??el.value.length;const e=el.selectionEnd??s;if(s===e){if(!s)return;s--}el.setRangeText("",s,e,"end");fire(el)}
+function step(d){const list=[...document.querySelectorAll("section.on input,section.on textarea")].filter(x=>elig(x)&&x.offsetParent),n=list[list.indexOf(cur)+d];
+  if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(e){}}else if(d>0)cur.blur()}
+// ⌨: tämä kenttä puhelimen näppäimistölle, kunnes kentästä poistutaan (erikoismerkit, liittäminen, sanelu)
+function toSys(el){hide();sys=el;swap=true;el.blur();setIm(el,el.dataset.im);el.focus();swap=false}
+function press(b){const el=cur,a=b.dataset.a;if(!el)return;
+  if(a==="bk"){if(raw(el)){fire(el);return}                    // koskematon kenttä: vanha arvo pois, tyhjä jää voimaan
+    bksp();clearTimeout(rep);rep=setTimeout(function f(){bksp();rep=setTimeout(f,60)},420)}
+  else if(a==="clr"){if(el.value!==""||raw(el)){el.value="";fire(el)}if(layer==="abc"&&shift===0){shift=1;relabel()}}
+  else if(a==="pm"){const v=el.value.trim();el.value=v.startsWith("-")?v.slice(1):"-"+v;fire(el)}   // tyhjässä kentässä aloittaa negatiivisen luvun
+  else if(a==="prev")step(-1);else if(a==="next")step(1);
+  else if(a==="done")el.blur();
+  else if(a==="shift"){shift=(shift+1)%3;relabel()}
+  else if(a==="layer"){layer=layer==="sym"?"abc":"sym";draw()}
+  else if(a==="sys")toSys(el);
+  else{ins(a);if(b.dataset.l&&shift===1){shift=0;relabel()}}}
+function reveal(){if(!cur)return;const r=cur.getBoundingClientRect(),top=document.querySelector("header").getBoundingClientRect().bottom+8,bot=kb.getBoundingClientRect().top-10;
+  if(r.bottom>bot)window.scrollBy(0,r.bottom-bot);else if(r.top<top)window.scrollBy(0,r.top-top)}
+function open(el){const m=imOf(el),base=m==="decimal"||m==="numeric"?"num":"abc";
+  if(cur!==el||(layer==="num")!==(base==="num")){layer=base;shift=base==="abc"?(el.getAttribute("autocapitalize")==="characters"?2:el.value?0:1):0}
+  cur=el;$("kbLab").textContent=labelOf(el);$("kbOld").textContent=ses&&ses.el===el&&ses.v!==""?"oli "+ses.v:"";kb.classList.add("on");document.body.classList.add("kbon");draw();requestAnimationFrame(reveal)}
+function hide(){clearTimeout(rep);if(!cur&&!kb.classList.contains("on"))return;cur=null;kb.classList.remove("on");document.body.classList.remove("kbon")}
+// näppäimet eivät saa viedä kohdistusta kentältä: touchstart/mousedown estetään, toiminto tehdään pointerdownissa
+kb.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+kb.addEventListener("mousedown",e=>e.preventDefault());
+kb.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.classList.contains("off"))return;b.classList.add("dn");press(b)});
+const up=()=>{clearTimeout(rep);for(const b of kb.querySelectorAll(".dn"))b.classList.remove("dn")};
+for(const t of ["pointerup","pointercancel"])document.addEventListener(t,up);window.addEventListener("blur",up);
+document.addEventListener("focusin",e=>{const el=e.target;if(!swap)begin(el);if(on()&&elig(el)&&el!==sys)open(el);else hide()});
+document.addEventListener("focusout",e=>{const el=e.target;
+  if(!swap&&!(document.activeElement===el&&!document.hasFocus()))leave(el);                  // ikkunan jäädessä taustalle kenttä pysyy auki
+  if(dirty.has(el)){dirty.delete(el);el.dispatchEvent(new Event("change",{bubbles:true}))}   // selain ei lähetä changea ohjelmallisista muutoksista
+  if(swap)return;if(el===sys){sys=null;sync()}
+  setTimeout(()=>{if(cur&&document.activeElement!==cur)hide()},0)});
+document.addEventListener("change",e=>{if(raw(e.target)){e.stopImmediatePropagation();return}dirty.delete(e.target)},true);   // koskematon kenttä ei ole muuttunut
+document.addEventListener("input",e=>typed(e.target),true);                                   // kirjoitus alkoi: vihje pois, kenttä on käyttäjän
+// askelpalautin avatussa, vielä koskemattomassa kentässä = tyhjennä kenttä oikeasti (puhelimen ja fyysinen näppäimistö)
+document.addEventListener("keydown",e=>{if((e.key==="Backspace"||e.key==="Delete")&&raw(e.target)){e.preventDefault();fire(e.target)}},true);
+document.addEventListener("beforeinput",e=>{if(raw(e.target)&&/^delete/.test(e.inputType||""))fire(e.target)},true);
+// --- valintalista ---
+const row=o=>`<button type="button" role="option" data-i="${o.index}" aria-selected="${o.selected}"${o.selected?' class="on"':""}${o.disabled?" disabled":""}><span>${esc(o.textContent)}</span></button>`;
+function openSel(s){unfocus();selEl=s;$("shT").textContent=labelOf(s);let h="",g="",gi=0;
+  for(const c of s.children){
+    if(c.tagName==="OPTGROUP"){g+=`<button type="button" data-g="${gi}">${esc(c.label)}</button>`;h+=`<div id="shg${gi++}"><div class="gh">${esc(c.label)}</div>${[...c.children].map(row).join("")}</div>`}
+    else if(c.tagName==="OPTION")h+=row(c)}
+  shL.innerHTML=h;$("shG").innerHTML=gi>1?g:"";sh.classList.add("on");
+  const c=shL.querySelector(".on");shL.scrollTop=c?c.offsetTop-(shL.clientHeight-c.offsetHeight)/2:0}
+function closeSel(){sh.classList.remove("on");selEl=null;shL.innerHTML=""}
+sh.addEventListener("click",e=>{const b=e.target.closest("button");
+  if(e.target.classList.contains("shb")||(b&&b.id==="shX")){closeSel();return}
+  if(!b)return;
+  if(b.dataset.g!=null){shL.scrollTop=$("shg"+b.dataset.g).offsetTop;return}
+  const s=selEl,i=+b.dataset.i;closeSel();
+  if(s&&s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}))}});
+document.addEventListener("click",e=>{if(!on())return;const t=e.target;if(!t.closest||t.closest("#sh,#kb"))return;
+  let s=t.closest("select");if(!s&&!t.closest("input,textarea,button,a")){const l=t.closest("label");s=l&&l.querySelector("select")}
+  if(s&&!s.disabled){e.preventDefault();openSel(s)}},true);
+document.addEventListener("mousedown",e=>{if(on()&&e.target.tagName==="SELECT")e.preventDefault()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sh.classList.contains("on")){closeSel();return}
+  if(on()&&e.target.tagName==="SELECT"&&[" ","Enter","ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();openSel(e.target)}},true);
+// uudelleenpiirretyt kentät (profiililomake ja paikkapisteet – ainoat, joiden kentät luodaan uudelleen) samaan tilaan;
+// tarkkaillaan vain niitä kahta säiliötä, ei koko sivua. Jos avoin kenttä hävisi piirrossa, näppäimistö suljetaan.
+{const mo=new MutationObserver(()=>{if(cur&&!cur.isConnected)hide();sync()});for(const id of ["pf","ppList"])mo.observe($(id),{childList:true})}
+$("kbdSel").addEventListener("change",()=>{st.kbd=$("kbdSel").value;save();applyNight()});
+return {sync,hide,settle}})();
 // ---------- käynnistys ----------
-function init(){for(const k of SH)$(k).value=st.shot[k];for(const k of PO)$(k).value=st.pos[k];for(const k of PPS)$(k).value=st.pos[k];
+function init(){unfocus();for(const k of SH)$(k).value=st.shot[k];for(const k of PO)$(k).value=st.pos[k];for(const k of PPS)$(k).value=st.pos[k];
+  $("kbdSel").value=st.kbd;
   $("tk").querySelectorAll("input").forEach(el=>{el.value=st.card[el.dataset.i][el.dataset.f]});
   renderProfSel();renderProf();applyNight();tjUi();calcTa();calcCard();calcTj();renderPts();if(window.triInit)triInit()}
 init();
 $("ver").textContent=`TA-laskin ${VERSION} · ${storeOk?"tiedot tallentuvat tähän laitteeseen":"HUOM: selain ei salli tallennusta – tiedot katoavat suljettaessa"} · ei käytä verkkoa`;
-if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator&&location.protocol==="https:"&&window===window.top){const sw=navigator.serviceWorker,had=!!sw.controller;
+  sw.register("sw.js").catch(()=>{});
+  // Kun uusi versio on latautunut taustalla ja ottanut sivun hallintaansa (sw.js: skipWaiting + clients.claim), tarjotaan uudelleenlataus.
+  // Ensiasennuksessa (had=false) ilmoitusta ei näytetä. Tiedot ovat tallessa, joten lataus ei hävitä mitään.
+  sw.addEventListener("controllerchange",()=>{if(had)$("upd").hidden=false});
+  $("upd").onclick=()=>location.reload()}
 }
 </script>
 </body>
